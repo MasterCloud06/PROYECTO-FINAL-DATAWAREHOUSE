@@ -1,0 +1,173 @@
+table dim_fecha
+	lineageTag: e707deb3-f8ae-4063-a69c-d871d6fa9db0
+	dataCategory: Time
+
+	column fecha_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 346c6d26-0d6c-420b-9ed6-482b2a995297
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+	column fecha
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 69183fe1-1009-490d-afce-3c46ef69131b
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio
+		dataType: int64
+		lineageTag: 970fe12a-689a-4855-839d-a31aa155c668
+		summarizeBy: none
+		sourceColumn: anio
+
+	column semestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fa824ff-3b6e-4673-867d-72c66e1d1191
+		summarizeBy: none
+		sourceColumn: semestre
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f11623b-7b3d-48a5-993e-0fd9d34951e3
+		summarizeBy: none
+		sourceColumn: trimestre
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 87d38a25-aee8-474e-a177-51b0fad024ac
+		summarizeBy: none
+		sourceColumn: mes
+
+	column nombre_mes
+		dataType: string
+		lineageTag: 9eea862a-c575-491d-bae1-2d9c7b9b3a78
+		summarizeBy: none
+		sourceColumn: nombre_mes
+		sortByColumn: mes
+
+	column mes_abrev
+		dataType: string
+		lineageTag: 94b9ea23-c636-499b-b242-42d6a065bc90
+		summarizeBy: none
+		sourceColumn: mes_abrev
+		sortByColumn: mes
+
+	column anio_mes
+		dataType: string
+		lineageTag: 37bcc259-6edd-46fc-9ff3-54625ad4e8c1
+		summarizeBy: none
+		sourceColumn: anio_mes
+
+	column anio_trimestre
+		dataType: string
+		lineageTag: 49c9ca8a-d917-4e88-b1c4-9e57f708e087
+		summarizeBy: none
+		sourceColumn: anio_trimestre
+
+	column dia
+		dataType: int64
+		formatString: 0
+		lineageTag: ef262b2d-3ca5-47ba-92d9-05c02dfb7711
+		summarizeBy: none
+		sourceColumn: dia
+
+	column dia_semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 61b6bcf6-fa0e-4814-83cf-4bf9cae95901
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+	column nombre_dia
+		dataType: string
+		lineageTag: 10b83346-ccec-41b9-be7e-56172f2ecd79
+		summarizeBy: none
+		sourceColumn: nombre_dia
+		sortByColumn: dia_semana
+
+	column es_fin_semana
+		dataType: boolean
+		lineageTag: 6a0cdcc6-7e13-4aa1-9021-03d08eb4dff1
+		summarizeBy: none
+		sourceColumn: es_fin_semana
+
+	column semana_iso
+		dataType: int64
+		formatString: 0
+		lineageTag: d623ba14-0723-4d70-894a-174d0f7bb22c
+		summarizeBy: none
+		sourceColumn: semana_iso
+
+	column anio_iso
+		dataType: int64
+		lineageTag: 8b1670b5-6de0-4fc3-8b11-4c8a52b14684
+		summarizeBy: none
+		sourceColumn: anio_iso
+
+	column inicio_semana
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 03a20bd5-70a3-4f4e-afb6-d425197d0bc7
+		summarizeBy: none
+		sourceColumn: inicio_semana
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column inicio_mes
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c2eb9dd2-f133-4552-82ec-e6f628ad0756
+		summarizeBy: none
+		sourceColumn: inicio_mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dia_del_anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 924ebf27-4273-4073-b974-cc8e0c309524
+		summarizeBy: none
+		sourceColumn: dia_del_anio
+
+	column es_feriado
+		dataType: boolean
+		lineageTag: 98e4aa69-0eaf-4d8c-b9ba-39667e8b6098
+		summarizeBy: none
+		sourceColumn: es_feriado
+
+	column nombre_feriado
+		dataType: string
+		lineageTag: dc4703e8-a0da-41c9-9b82-dd2975f83a18
+		summarizeBy: none
+		sourceColumn: nombre_feriado
+
+	column es_dia_habil
+		dataType: boolean
+		lineageTag: 676bba6e-92f4-4bcf-bd42-afacdbce2f57
+		summarizeBy: none
+		sourceColumn: es_dia_habil
+
+	partition dim_fecha = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_fecha",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"fecha_key", "fecha", "anio", "semestre", "trimestre", "mes", "nombre_mes", "mes_abrev", "anio_mes", "anio_trimestre", "dia", "dia_semana", "nombre_dia", "es_fin_semana", "semana_iso", "anio_iso", "inicio_semana", "inicio_mes", "dia_del_anio", "es_feriado", "nombre_feriado", "es_dia_habil"}),
+				    SinDesconocido = Table.SelectRows(Columnas, each [fecha_key] <> -1)
+				in
+				    SinDesconocido
+
+	annotation PBI_ResultType = Table
+

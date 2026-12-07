@@ -1,0 +1,93 @@
+table dim_modelo
+	lineageTag: 8f3baaf1-0b6d-41ab-b7ce-31ce7ba400f5
+
+	column modelo_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cd593f66-31b4-43eb-842f-26cb4059a608
+		summarizeBy: none
+		sourceColumn: modelo_key
+
+	column modelo_codigo
+		dataType: string
+		lineageTag: db9ff2e3-d477-4b63-8a0c-df49d40f28c4
+		summarizeBy: none
+		sourceColumn: modelo_codigo
+
+	column algoritmo
+		dataType: string
+		lineageTag: 8359e858-2317-4bcf-b080-4aa09fa8cec2
+		summarizeBy: none
+		sourceColumn: algoritmo
+
+	column decision
+		dataType: string
+		lineageTag: b9f1b86a-4130-4650-91da-90c0ed2e4982
+		summarizeBy: none
+		sourceColumn: decision
+
+	column descripcion
+		dataType: string
+		lineageTag: 1f2a089d-65a2-42d9-8fb1-7207c9a60e2d
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	column parametros
+		dataType: string
+		isHidden
+		lineageTag: 7a884c03-c362-4ac4-a5be-65cc20bd4a38
+		summarizeBy: none
+		sourceColumn: parametros
+
+	column datos_entrada
+		dataType: string
+		lineageTag: 474fd5e7-9552-4145-9659-b0fffa60beeb
+		summarizeBy: none
+		sourceColumn: datos_entrada
+
+	column entrenado_desde
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2e4cc127-06c1-4c69-a09d-ce3693cff955
+		summarizeBy: none
+		sourceColumn: entrenado_desde
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column entrenado_hasta
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c98ec24e-dfef-41e1-b565-3a31114808ec
+		summarizeBy: none
+		sourceColumn: entrenado_hasta
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column es_elegido
+		dataType: boolean
+		lineageTag: 3f4d19d6-cad8-4a34-a30c-5605c640a2f5
+		summarizeBy: none
+		sourceColumn: es_elegido
+
+	column entrenado_en
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: dab92f53-b127-468f-b967-3b3795ac0bea
+		summarizeBy: none
+		sourceColumn: entrenado_en
+
+	partition dim_modelo = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_modelo",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"modelo_key", "modelo_codigo", "algoritmo", "decision", "descripcion", "parametros", "datos_entrada", "entrenado_desde", "entrenado_hasta", "es_elegido", "entrenado_en"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

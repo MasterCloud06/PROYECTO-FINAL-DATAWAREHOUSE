@@ -1,0 +1,96 @@
+relationship 7b6e3c99-5304-5607-83bb-59d110f05c85
+	fromColumn: fact_ventas.fecha_key
+	toColumn: dim_fecha.fecha_key
+
+relationship c0a461f6-28b4-5262-9db3-736cc67252c4
+	fromColumn: fact_ventas.tienda_key
+	toColumn: dim_tienda.tienda_key
+
+relationship 4f5de271-0134-5128-b035-0415984d968e
+	fromColumn: fact_ventas.producto_key
+	toColumn: dim_producto.producto_key
+
+relationship 8430098e-8f74-53ea-8da2-61ba2dad3154
+	fromColumn: fact_ventas.categoria_key
+	toColumn: dim_categoria.categoria_key
+
+relationship 6cb94a2f-c574-50db-a548-77d0e0fc7295
+	fromColumn: fact_ventas.proveedor_key
+	toColumn: dim_proveedor.proveedor_key
+
+relationship 7d001098-5bcc-58eb-8979-fda635c6f0e8
+	fromColumn: fact_ventas.geografia_key
+	toColumn: dim_geografia.geografia_key
+
+relationship c56babea-4f83-5481-a2e6-b0eba7ff3702
+	fromColumn: fact_ventas_tienda_mes.mes_key
+	toColumn: dim_fecha.fecha_key
+
+relationship fd1c4af6-abe2-5577-8004-3d1fe95ffbec
+	fromColumn: fact_ventas_tienda_mes.tienda_key
+	toColumn: dim_tienda.tienda_key
+
+relationship 947d1248-35d6-5fa6-a839-21715434c44a
+	fromColumn: fact_ventas_tienda_mes.geografia_key
+	toColumn: dim_geografia.geografia_key
+
+relationship e8c6ccc5-53b0-551a-b6df-da1b3e822aeb
+	fromColumn: fact_poblacion_condado.condado_key
+	toColumn: dim_condado.condado_key
+
+relationship 20b3e5e8-4951-5083-ab06-e15c6f797e6a
+	fromColumn: fact_poblacion_condado.fecha_key
+	toColumn: dim_fecha.fecha_key
+
+relationship ee9c3fc5-c97e-5519-b5d9-03663f973f02
+	fromColumn: fact_pronostico.fecha_key
+	toColumn: dim_fecha.fecha_key
+
+relationship de24555f-cf53-5610-af5b-089f19ffb5d1
+	fromColumn: fact_pronostico.modelo_key
+	toColumn: dim_modelo.modelo_key
+
+relationship a3e95da9-9d88-5ff3-82f3-6b77bb2122b7
+	fromColumn: fact_pronostico.serie_key
+	toColumn: dim_serie.serie_key
+
+relationship 40dd4d27-6a69-516c-bcf1-b008ed9dc216
+	fromColumn: fact_metrica_modelo.modelo_key
+	toColumn: dim_modelo.modelo_key
+
+relationship 5f6bd77a-165c-5385-8f91-c2586df69e0b
+	fromColumn: fact_metrica_modelo.metrica_key
+	toColumn: dim_metrica.metrica_key
+
+relationship cf431530-75ed-5251-956b-173b3a5e2f86
+	fromColumn: fact_segmento_tienda.tienda_key
+	toColumn: dim_tienda.tienda_key
+
+relationship 08bfe0c4-0cdf-520d-9ce3-6a43fb8ec660
+	fromColumn: fact_segmento_tienda.segmento_key
+	toColumn: dim_segmento.segmento_key
+
+relationship 87ee1b56-430e-5d26-8b28-a6864594c6cf
+	fromColumn: fact_segmento_tienda.modelo_key
+	toColumn: dim_modelo.modelo_key
+
+relationship 88a93bf2-f140-5110-be13-c6afc0f51c23
+	fromColumn: fact_segmento_tienda.fecha_corte_key
+	toColumn: dim_fecha.fecha_key
+
+relationship d0188d97-f02a-5226-8327-bd64552c2189
+	fromColumn: fact_riesgo_tienda.tienda_key
+	toColumn: dim_tienda.tienda_key
+
+relationship b74b3806-8a32-583c-9eaa-39e781501cce
+	fromColumn: fact_riesgo_tienda.modelo_key
+	toColumn: dim_modelo.modelo_key
+
+relationship cbf1b8a6-ce79-5de2-a868-b0d6cdeeaa97
+	fromColumn: fact_riesgo_tienda.fecha_corte_key
+	toColumn: dim_fecha.fecha_key
+
+relationship 38f92e53-c746-5338-a46c-22354362a958
+	fromColumn: fact_riesgo_tienda.nivel_riesgo_key
+	toColumn: dim_nivel_riesgo.nivel_riesgo_key
+

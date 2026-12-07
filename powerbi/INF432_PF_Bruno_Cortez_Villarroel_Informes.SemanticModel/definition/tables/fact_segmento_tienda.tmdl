@@ -1,0 +1,191 @@
+table fact_segmento_tienda
+	lineageTag: 8613ee4c-118e-47ff-93e7-844944868b94
+
+	measure 'Tiendas segmentadas' = DISTINCTCOUNT ( fact_segmento_tienda[tienda_key] )
+		formatString: #,0
+		displayFolder: D2 · Segmentación
+		lineageTag: 1a3d401e-4956-43bc-8ecc-7ebe448f3d5b
+
+	measure Segmentos = DISTINCTCOUNT ( fact_segmento_tienda[segmento_key] )
+		formatString: 0
+		displayFolder: D2 · Segmentación
+		lineageTag: f1c7fabc-30f1-414d-b774-99f37e6891ec
+
+	measure 'Venta 12M (USD)' = SUM ( fact_segmento_tienda[venta_12m_usd] )
+		formatString: \$#,0
+		displayFolder: D2 · Segmentación
+		lineageTag: 174f2e3e-9ecd-483e-87c9-09f5d679592e
+
+	measure 'Pedidos 12M' = SUM ( fact_segmento_tienda[pedidos_12m] )
+		formatString: #,0
+		displayFolder: D2 · Segmentación
+		lineageTag: d08063d3-40bf-45a6-95f6-581038c79609
+
+	/// KPI de D2: venta 12 meses del segmento / venta 12 meses total.
+	measure 'Participación de venta %' = DIVIDE ( [Venta 12M (USD)], CALCULATE ( [Venta 12M (USD)], REMOVEFILTERS ( dim_segmento ), REMOVEFILTERS ( dim_tienda ) ) )
+		formatString: 0.0%
+		displayFolder: D2 · Segmentación
+		lineageTag: 60f15274-25de-455c-be79-98bfd6170338
+
+	measure 'Participación cuentas clave %' = CALCULATE ( [Participación de venta %], dim_segmento[cluster_id] = 0 )
+		formatString: 0.0%
+		displayFolder: D2 · Segmentación
+		lineageTag: 5f17c3f0-bb2f-4e89-be27-3457f044a13c
+
+	measure 'Venta 12M por tienda (mediana)' = MEDIAN ( fact_segmento_tienda[venta_12m_usd] )
+		formatString: \$#,0
+		displayFolder: D2 · Segmentación
+		lineageTag: 3c571a89-5fca-4b35-a914-6e892dbe8e84
+
+	measure 'Pedidos 12M (mediana)' = MEDIAN ( fact_segmento_tienda[pedidos_12m] )
+		formatString: #,0
+		displayFolder: D2 · Segmentación
+		lineageTag: 2c7bd4f8-3f46-4069-96e5-6594db2d3db4
+
+	measure 'Ticket promedio (mediana)' = MEDIAN ( fact_segmento_tienda[ticket_promedio_usd] )
+		formatString: \$#,0
+		displayFolder: D2 · Segmentación
+		lineageTag: 4a4fd9cb-f1d9-4874-b8e5-d36bc26362bd
+
+	measure 'Productos distintos (mediana)' = MEDIAN ( fact_segmento_tienda[productos_distintos] )
+		formatString: #,0
+		displayFolder: D2 · Segmentación
+		lineageTag: 4322cb98-a1ab-4733-a10a-7baeec42e997
+
+	measure 'Precio por litro (segmento)' = DIVIDE ( [Venta 12M (USD)], SUM ( fact_segmento_tienda[litros_12m] ) )
+		formatString: \$#,0.00
+		displayFolder: D2 · Segmentación
+		lineageTag: 507dd768-258e-4722-b6ba-337f2aaf8ed2
+
+	/// Tiendas lejanas a su centroide: revisar antes de cambiarles el servicio.
+	measure 'Distancia al centroide' = AVERAGE ( fact_segmento_tienda[distancia_centroide] )
+		formatString: 0.00
+		displayFolder: D2 · Segmentación
+		lineageTag: 31ebb87f-7e28-4575-9fd1-555a76453769
+
+	measure 'Segmento de la tienda' = MAXX ( fact_segmento_tienda, RELATED ( dim_segmento[segmento] ) )
+		displayFolder: D2 · Segmentación
+		lineageTag: 68e6aa6b-50c9-416c-a370-4f70b41e40c0
+
+	measure 'Nivel de servicio de la tienda' = MAXX ( fact_segmento_tienda, RELATED ( dim_segmento[nivel_servicio_corto] ) )
+		displayFolder: D2 · Segmentación
+		lineageTag: e79af183-9ca7-4dc8-bc08-366c8fd582d6
+
+	column tienda_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bda59f84-ff4f-475c-b7a0-7de1919e45b1
+		summarizeBy: none
+		sourceColumn: tienda_key
+
+	column segmento_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: faaf6949-df7c-43f5-ac0c-fb42f5cab0a9
+		summarizeBy: none
+		sourceColumn: segmento_key
+
+	column modelo_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9444bf19-6013-4300-be28-e629d48b6270
+		summarizeBy: none
+		sourceColumn: modelo_key
+
+	column fecha_corte_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1745f6f1-f939-49b2-8806-3e4d718a3a31
+		summarizeBy: none
+		sourceColumn: fecha_corte_key
+
+	column recencia_dias
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c1347437-abe5-45e1-806a-b3a4bfb5a6e6
+		summarizeBy: none
+		sourceColumn: recencia_dias
+
+	column pedidos_12m
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 02ab0310-9307-4587-a7fa-aa2417ef5ddc
+		summarizeBy: none
+		sourceColumn: pedidos_12m
+
+	column venta_12m_usd
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 2ed34d8e-ceb0-46ef-a986-c2ba6607e819
+		summarizeBy: none
+		sourceColumn: venta_12m_usd
+
+	column litros_12m
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 097da54f-b0bb-4588-8b34-bfac5a11f442
+		summarizeBy: none
+		sourceColumn: litros_12m
+
+	column ticket_promedio_usd
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: f1bfbaa3-52ab-452f-9778-1ffd1b9b9e05
+		summarizeBy: none
+		sourceColumn: ticket_promedio_usd
+
+	column precio_medio_litro
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: bbad79c7-9f11-45c2-bc64-2305fb739462
+		summarizeBy: none
+		sourceColumn: precio_medio_litro
+
+	column productos_distintos
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2023bb3-e60b-44fa-8336-89bd3155b34c
+		summarizeBy: none
+		sourceColumn: productos_distintos
+
+	column variacion_anual_pct
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 391eb2a9-4b85-43a1-a70e-5edc46efd87a
+		summarizeBy: none
+		sourceColumn: variacion_anual_pct
+
+	column distancia_centroide
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 400d3dc6-338a-4198-953f-d3e0edd1c73e
+		summarizeBy: none
+		sourceColumn: distancia_centroide
+
+	partition fact_segmento_tienda = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="fact_segmento_tienda",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"tienda_key", "segmento_key", "modelo_key", "fecha_corte_key", "recencia_dias", "pedidos_12m", "venta_12m_usd", "litros_12m", "ticket_promedio_usd", "precio_medio_litro", "productos_distintos", "variacion_anual_pct", "distancia_centroide"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

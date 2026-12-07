@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "INF432_PF_Bruno_Cortez_Villarroel_Informes"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ff127570-3820-46eb-958a-eb2a3eee62c7"
+  }
+}

@@ -1,0 +1,73 @@
+table dim_proveedor
+	lineageTag: 429cbc8a-d2e1-42d8-8ae8-efc378e4d8f8
+
+	column proveedor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 86225671-94fc-42ff-b6e4-92a176209ad6
+		summarizeBy: none
+		sourceColumn: proveedor_key
+
+	column proveedor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e4cc72e-a8a4-48e4-ab05-1fc4b4a5a7d1
+		summarizeBy: none
+		sourceColumn: proveedor_id
+
+	column proveedor
+		dataType: string
+		lineageTag: 1cd58bd2-a0aa-4434-9d63-8f5cc5e77819
+		summarizeBy: none
+		sourceColumn: proveedor
+
+	column valido_desde
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: a9b24171-c112-4bf8-a6f0-017a659cb3ad
+		summarizeBy: none
+		sourceColumn: valido_desde
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valido_hasta
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: d6cf6892-4c79-4096-a18c-60e3c9765d55
+		summarizeBy: none
+		sourceColumn: valido_hasta
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column es_actual
+		dataType: boolean
+		isHidden
+		lineageTag: 904086bb-8647-465d-8d90-1971105bb693
+		summarizeBy: none
+		sourceColumn: es_actual
+
+	column version
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 729765cd-6153-45be-982f-5f5186fc9388
+		summarizeBy: none
+		sourceColumn: version
+
+	partition dim_proveedor = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_proveedor",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"proveedor_key", "proveedor_id", "proveedor", "valido_desde", "valido_hasta", "es_actual", "version"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

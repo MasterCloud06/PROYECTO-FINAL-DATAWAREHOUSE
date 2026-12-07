@@ -1,0 +1,55 @@
+table dim_serie
+	lineageTag: 3e15c84a-7d30-400a-89a6-2250d2fbb903
+
+	column serie_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6cbf16ec-aaaf-4416-98be-afaf164b1d19
+		summarizeBy: none
+		sourceColumn: serie_key
+
+	column serie_codigo
+		dataType: string
+		lineageTag: c9baf120-a67e-471a-bbc5-5870018ff83c
+		summarizeBy: none
+		sourceColumn: serie_codigo
+
+	column descripcion
+		dataType: string
+		lineageTag: 88c8400c-4b84-4874-8de7-13d56e07fc28
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	column unidad
+		dataType: string
+		lineageTag: ab75e969-b1e6-4936-915d-8031c6b132ae
+		summarizeBy: none
+		sourceColumn: unidad
+
+	column granularidad
+		dataType: string
+		lineageTag: 6fdad2ea-ea6b-41ab-b181-2bcf3c8efc54
+		summarizeBy: none
+		sourceColumn: granularidad
+
+	column vista_origen
+		dataType: string
+		lineageTag: a2720938-1529-4087-84df-7d473b0c9738
+		summarizeBy: none
+		sourceColumn: vista_origen
+
+	partition dim_serie = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_serie",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"serie_key", "serie_codigo", "descripcion", "unidad", "granularidad", "vista_origen"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

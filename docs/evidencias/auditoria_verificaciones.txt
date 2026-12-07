@@ -1,0 +1,80 @@
+Auditoría verificable · ÁMBAR · Grupo Bruno-Cortez-Villarroel
+Ejecutada el 2026-12-07 15:41 con auditar.py (herramienta de trabajo del grupo, fuera del repositorio) en 45 s
+Resultado: 56 comprobaciones OK, 0 con falla
+
+== Base de datos DW_AMBAR (consultas en vivo)
+[OK   ] BD1   Un esquema por capa y uno de control (R2) · bronze 4 tablas, silver 7 tablas, gold 19 tablas, control 9 tablas
+[OK   ] BD2   Procedimiento por fuente en Bronce, uno para Plata, uno para Oro y un orquestador (R2-R4) · 4 de Bronce, silver.usp_cargar_plata, gold.usp_cargar_oro, control.usp_carga_completa
+[OK   ] BD3   Oro: ≥1 hecho y ≥4 dimensiones (R4); 5-10 hechos y 12-15 dimensiones (Anexo B) · 7 hechos, 12 dimensiones, 4 vistas
+[OK   ] BD4   Clave sustituta y miembro desconocido (-1) en cada dimensión · 12 dimensiones con PK; todas con fila -1
+[OK   ] BD5   Claves foráneas de cada hecho e índices (R4) · 24 FK, 17 índices además de las PK
+[OK   ] BD6   SCD2 con historia y una sola versión vigente por clave de negocio · dim_producto 9549 versiones / 7500 claves; dim_tienda 131 versiones / 111 claves; dim_proveedor 308 versiones / 297 claves
+[OK   ] BD7   dim_fecha generada por procedimiento (gold.usp_generar_dim_fecha) · 2922 días, 2020-01-01 a 2027-12-31
+[OK   ] BD8   Diccionario de datos en Oro (gold.vw_diccionario_datos) · 204 filas
+
+== Datos: volumen, historia, fuentes y privacidad
+[OK   ] DA1   Hecho principal con ≥5 000 filas y sin duplicados · fact_ventas 698515 filas, 698515 líneas de factura distintas
+[OK   ] DA2   Serie con ≥36 períodos · 308 semanas, 71 meses
+[OK   ] DA3   ≥2 fuentes heterogéneas · 9 archivos de 4 fuentes (censo, productos, tiendas, ventas); formatos csv, jsonl
+[OK   ] DA4   Una dimensión integra más de una fuente (dim_producto: ventas + catálogo) · en catálogo 9543, solo en ventas 6
+[OK   ] DA5   Sin columnas de datos personales (correo, teléfono, documento) en Bronce, Plata ni Oro · ninguna
+
+== ETL: cargas, cifras de control y rechazos
+[OK   ] ET1   Dos cargas completas seguidas, ambas exitosas · lote 1 COMPLETA EXITOSO 137 s; lote 2 COMPLETA EXITOSO 134 s
+[OK   ] ET2   Cifras de control cuadran en todos los tramos de cada carga · lote 1: 24/24 cuadran; lote 2: 24/24 cuadran
+[OK   ] ET3   La segunda carga no duplica hechos · filas de fact_ventas insertadas por el lote 2: 0
+[OK   ] ET4   Filas inválidas registradas por regla con la fila original en JSON (R3) · P-DUP-01 2390; V-DUP-01 70947
+[OK   ] ET5   Reglas de calidad documentadas y bitácora de transformaciones · reglas {'C': 3, 'O': 1, 'P': 3, 'T': 4, 'V': 18}; bitácora 20 registros de 18 reglas
+
+== Minería: resultados escritos en Oro
+[OK   ] MI1   Prophet, ARIMA e ingenuo con pronósticos en gold.fact_pronostico · ARIMA_FOURIER_SEMANAL_V1 320; INGENUO_ESTACIONAL_V1 65; PROPHET_SEMANAL_V1 321
+[OK   ] MI2   Métricas, segmentos y riesgo escritos en Oro · fact_metrica_modelo 97; fact_segmento_tienda 97; fact_riesgo_tienda 4264
+[OK   ] MI3   Modelo elegido marcado en dim_modelo · KMEANS_TIENDAS_V1, ARBOL_RIESGO_TIENDA_V1, INGENUO_ESTACIONAL_V1
+
+== Consultas analíticas (sql/04_consultas, ejecutadas ahora con sqlcmd)
+[OK   ] CO    01_familias_por_anio_rollup.sql · sin errores en 0.1 s; OVER, ROLLUP
+[OK   ] CO    02_pareto_productos_abc.sql · sin errores en 0.2 s; OVER, ROLLUP
+[OK   ] CO    03_tendencia_semanal_medias_moviles.sql · sin errores en 0.2 s; OVER, ROLLUP
+[OK   ] CO    04_canal_por_anio_cube.sql · sin errores en 1.8 s; CUBE, OVER
+[OK   ] CO    05_tiendas_en_caida.sql · sin errores en 0.1 s; OVER, ROLLUP
+[OK   ] CO    06_consumo_per_capita.sql · sin errores en 0.1 s; OVER
+[OK   ] CO0   ≥5 consultas sobre Oro con subtotales y funciones de ventana (R5) · 6 consultas; 5 con ROLLUP/CUBE/GROUPING SETS, 6 con OVER
+
+== Notebooks de minería (estado guardado de la última ejecución completa)
+[OK   ] NB    01_prophet.ipynb · 13 celdas de código ejecutadas en orden, 0 errores, 17 celdas de texto
+[OK   ] NB    02_arima_y_comparacion.ipynb · 9 celdas de código ejecutadas en orden, 0 errores, 15 celdas de texto
+[OK   ] NB    03_kmeans_segmentacion.ipynb · 8 celdas de código ejecutadas en orden, 0 errores, 10 celdas de texto
+[OK   ] NB    04_arbol_decision_riesgo.ipynb · 9 celdas de código ejecutadas en orden, 0 errores, 11 celdas de texto
+[OK   ] NB0   Ayuda contra errores, no un permiso: ambar.leer_oro rechaza las consultas que nombran bronze, silver o control, también entre corchetes o comillas · autoprueba de ambar.py con código 0; «SELECT TOP (1) lote_id, estado FROM [control].[lote_carga]» queda bloqueada
+[OK   ] NB1   Registro de ejecución de los 4 notebooks · 01_prophet_ejecucion.log, 02_arima_y_comparacion_ejecucion.log, 03_kmeans_segmentacion_ejecucion.log, 04_arbol_decision_riesgo_ejecucion.log
+
+== Power BI (archivos del proyecto)
+[OK   ] PB1   ≥5 páginas, cada una con la decisión que apoya (R7) · 1 · Resumen → D1/D2/D3/D4; 2 · Productos → D3; 3 · Segmentación → D2; 4 · Pronósticos → D1; 5 · Riesgo de caída → D2/D4
+[OK   ] PB2   Todas las tablas del modelo leen solo el esquema gold de DW_AMBAR · 19 tablas, esquemas usados: ['gold']
+[OK   ] PB3   Modelo en estrella (relaciones de cada hecho) y medidas DAX propias · 78 medidas, 24 relaciones, 7 hechos
+[OK   ] PB4   .pbix y PDF con todas las páginas · PDF de 5 páginas
+
+== Correcciones de la revisión externa (las pruebas se ejecutan, no solo se leen)
+[OK   ] PR1   Extracción: un corte interrumpido o bloqueado deja intacto el vigente y el perfilador sigue al manifiesto (hallazgos 3 y 9) · data/probar_descargar_fuentes.py con datos sintéticos: código 0
+[OK   ] PR2   Carga de Oro: repetición sin cambios y corrección histórica, dentro de una transacción que se deshace (hallazgo 4) · sql/05_pruebas/01_prueba_oro_correcciones.sql: código 0
+[OK   ] PR3   Notebook 02: las 52 semanas de prueba de Prophet se comparan fecha por fecha con las de ARIMA (hallazgo 5)
+[OK   ] PR4   Pareto en DAX: cada TOPN desempata por producto_id, como la consulta C2 (hallazgo 6) · 15 de 15 TOPN con desempate
+[OK   ] PR5   k-means: las cifras de cada descripción salen del perfil y la publicación se detiene si la partición cambia (hallazgo 8) · grupo 0: 41 tiendas, igual que su descripción; grupo 1: 51 tiendas, igual que su descripción; grupo 2: 5 tiendas, igual que su descripción
+[OK   ] PR6   Árbol: búsqueda y umbral con pliegues de meses completos y 3 meses de separación, comprobados con assert (hallazgo 2) · dim_modelo: 4 pliegues de meses completos, 3 meses de separación, PR-AUC
+
+== Documentos
+[OK   ] DO1   Informe de 20 a 30 páginas sin anexos · 25 páginas antes de los anexos (portada e índice incluidos), 35 en total
+[OK   ] DO2   Informe con las secciones del enunciado y referencias APA citadas en el texto · 19/19 secciones; 27 referencias en el Anexo C, 27 citadas en el cuerpo
+[OK   ] DO5   El informe explica cómo funciona Prophet y cita sus fuentes (§5.2 y Anexo B del enunciado) · §7.1 explica tendencia, estacionalidad, feriados e intervalo y cita a Taylor y Letham (2018)
+[OK   ] DO3   Bitácora ETL con el contenido mínimo (perfilado, mapeo, procedimientos, SCD, dos cargas, rechazos) · completo
+[OK   ] DO4   Diapositivas: 14 a 18, con la plantilla y ningún texto de contenido menor a 14 pt · 18 diapositivas, diseños ['CONTENIDO', 'PORTADA'], menor tamaño 14 pt
+
+== Repositorio
+[OK   ] RE1   Estructura de carpetas del enunciado (§6.2) · completa
+[OK   ] RE2   README con integrantes, rubro, fuentes y cómo reconstruir todo · integrantes, rubro, fuentes, reconstru
+[OK   ] RE3   Ningún archivo versionable supera 100 MB (ni 50 MB en data/raw) · 195 archivos, 184 MB; el mayor data/raw/ventas/iowa_ventas_johnson_2021.csv (29.8 MB)
+[OK   ] RE4   Sin contraseñas, cadenas con credenciales ni claves de API · ninguna
+[OK   ] RE5   Sin el usuario de Windows ni el nombre del equipo (archivos, salidas de notebooks y metadatos) · ninguno
+[OK   ] RE6   Reconstrucción en base vacía y repetición sin errores, con sus cifras (R9) · ejecucion_1_base_vacia.txt: 0 errores, 24 CUADRA; ejecucion_2_repeticion.txt: 0 errores, 24 CUADRA
+[INFO ] RE7   Marcadores que el grupo debe completar (GXX, [INTEGRANTE n], [DOCENTE], [FECHA DE ENTREGA], [__ %] y el aviso de la declaración de IA): 0 en 0 documentos ()
+[OK   ] RE8   Git conserva byte a byte las fuentes de data/raw (.gitattributes y copia limpia contra el manifiesto) · regla data/raw/** -text presente; en la copia limpia 9 fuentes coinciden con su SHA-256 y 0 no

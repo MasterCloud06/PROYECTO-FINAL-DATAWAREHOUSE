@@ -1,0 +1,269 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1232.4964040840077,
+            "y": 1850.2716733813675
+          },
+          "nodeIndex": "fact_poblacion_condado",
+          "nodeLineageTag": "e9c4312b-8e6d-45d5-ab82-5878f039fa9e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 780.37557286651622,
+            "y": 110.09877135924808
+          },
+          "nodeIndex": "fact_segmento_tienda",
+          "nodeLineageTag": "8613ee4c-118e-47ff-93e7-844944868b94",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1119.8076733128983,
+            "y": 1030.802962123332
+          },
+          "nodeIndex": "fact_ventas",
+          "nodeLineageTag": "5ce452fd-f4c0-4cb2-83b0-d3bd75c0460b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1281.9387474057362,
+            "y": 660.52010947838471
+          },
+          "nodeIndex": "fact_ventas_tienda_mes",
+          "nodeLineageTag": "c8850397-766c-4fad-9744-fd79bbf5bc33",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1378.8460442627793,
+            "y": 1381.9753787028451
+          },
+          "nodeIndex": "dim_categoria",
+          "nodeLineageTag": "c8230d19-b6cd-46d1-a6f4-0283ccc7aa7b",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1309.1717059304654,
+            "y": 2178.57021335899
+          },
+          "nodeIndex": "dim_condado",
+          "nodeLineageTag": "3de23a00-936f-4ae5-9383-96fa946d4a22",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 830.36689296596319,
+            "y": 1031.0073284192038
+          },
+          "nodeIndex": "dim_fecha",
+          "nodeLineageTag": "e707deb3-f8ae-4063-a69c-d871d6fa9db0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1561.5871886011091,
+            "y": 380.04858483663111
+          },
+          "nodeIndex": "dim_geografia",
+          "nodeLineageTag": "cb3d62a5-224d-431d-946b-388ff7304068",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 791.38092306312819,
+            "y": 1609.7137972852518
+          },
+          "nodeIndex": "dim_metrica",
+          "nodeLineageTag": "da30124b-3e79-41ae-8854-e84ff16758b9",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 191.94557203291276,
+            "y": 533.06844566619111
+          },
+          "nodeIndex": "dim_modelo",
+          "nodeLineageTag": "8f3baaf1-0b6d-41ab-b7ce-31ce7ba400f5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 221.48148807936752,
+            "y": 254.08348464107644
+          },
+          "nodeIndex": "dim_nivel_riesgo",
+          "nodeLineageTag": "58210f61-98bb-4dd5-8f84-bb70c21b6a51",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1666.6290205757816,
+            "y": 1081.5897937125903
+          },
+          "nodeIndex": "dim_producto",
+          "nodeLineageTag": "b33765c0-8f53-409f-9e88-e0bde745e06c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1571.3803224966778,
+            "y": 776.85718326643132
+          },
+          "nodeIndex": "dim_proveedor",
+          "nodeLineageTag": "429cbc8a-d2e1-42d8-8ae8-efc378e4d8f8",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 491.72980181926368,
+            "y": -50
+          },
+          "nodeIndex": "dim_segmento",
+          "nodeLineageTag": "5c7c4bd1-b019-4da6-b568-dea8522c6fc3",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 501.9161613580859,
+            "y": 1781.1584075710548
+          },
+          "nodeIndex": "dim_serie",
+          "nodeLineageTag": "3e15c84a-7d30-400a-89a6-2250d2fbb903",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 839.56554831061385,
+            "y": 465.71103676420125
+          },
+          "nodeIndex": "dim_tienda",
+          "nodeLineageTag": "1e3762b6-c490-4dda-a6a6-a5be78e3c608",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 902.5945052221673
+          },
+          "nodeIndex": "fact_metrica_modelo",
+          "nodeLineageTag": "1766c61b-8255-40f6-9d95-895207ba79cb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 541.69169535406,
+            "y": 1255.2232083648228
+          },
+          "nodeIndex": "fact_pronostico",
+          "nodeLineageTag": "9f98dfeb-bebe-4afb-9add-4114cc286416",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 550.76354485930369,
+            "y": 675.39485705942593
+          },
+          "nodeIndex": "fact_riesgo_tienda",
+          "nodeLineageTag": "1a87766d-32e1-4f29-a630-5ee86cb7f639",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

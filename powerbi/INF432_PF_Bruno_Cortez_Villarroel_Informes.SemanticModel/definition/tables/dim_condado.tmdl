@@ -1,0 +1,57 @@
+table dim_condado
+	lineageTag: 3de23a00-936f-4ae5-9383-96fa946d4a22
+
+	column condado_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7eb8fdc2-55b7-4820-9287-2621bcad6e25
+		summarizeBy: none
+		sourceColumn: condado_key
+
+	column condado_fips
+		dataType: string
+		lineageTag: 26a3dc3f-2d5d-43a1-8f40-9b0ee1e0ae2c
+		summarizeBy: none
+		sourceColumn: condado_fips
+
+	column condado
+		dataType: string
+		lineageTag: a80a7a60-3974-49b7-a21b-e4610f183df3
+		summarizeBy: none
+		sourceColumn: condado
+
+	column estado
+		dataType: string
+		lineageTag: e468885d-9407-4884-8f38-9d0415dd5440
+		summarizeBy: none
+		sourceColumn: estado
+
+	column poblacion_ultima
+		dataType: int64
+		formatString: 0
+		lineageTag: 921545a2-f7f9-43e7-ba0d-a22e43fee54e
+		summarizeBy: none
+		sourceColumn: poblacion_ultima
+
+	column anio_poblacion
+		dataType: int64
+		formatString: 0
+		lineageTag: 86dc73bf-a2ca-4eac-a10b-11e60fdb30a6
+		summarizeBy: none
+		sourceColumn: anio_poblacion
+
+	partition dim_condado = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_condado",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"condado_key", "condado_fips", "condado", "estado", "poblacion_ultima", "anio_poblacion"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

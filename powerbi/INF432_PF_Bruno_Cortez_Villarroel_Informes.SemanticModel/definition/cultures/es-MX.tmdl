@@ -1,0 +1,1728 @@
+cultureInfo es-MX
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "fact_ventas.litros_vendidos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Litros vendidos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Litros": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.margen_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Margen %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Margen (desde jul-2025)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.tiendas_con_compra": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Tiendas con compra"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tiendas con compra": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.venta_usd": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Venta USD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Venta (USD)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Venta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.venta_año_anterior": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Venta año anterior"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mismo mes del año anterior": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.crecimiento_interanual_12m_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Crecimiento interanual 12M %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Crecimiento 12 meses": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Crecimiento vs 12 meses previos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Crec. 12M": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.venta_miles_usd": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Venta (miles USD)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Venta (miles de USD)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.concentración_de_pareto_12_meses": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Concentración de Pareto (12 meses)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Concentración de Pareto": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.productos_para_el_80__12_meses": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Productos para el 80 % (12 meses)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Productos que suman el 80 %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.venta_12_meses": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Venta 12 meses"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Venta 12 meses (USD)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Venta (USD)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.litros_12_meses": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Litros 12 meses"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Litros": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.precio_por_litro_12_meses": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Precio por litro 12 meses"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "USD/L": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas.margen__12_meses": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas",
+			          "ConceptualProperty": "Margen % 12 meses"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Margen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas_tienda_mes.cantidad_de_pedidos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas_tienda_mes",
+			          "ConceptualProperty": "Cantidad de pedidos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pedidos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_ventas_tienda_mes.ticket_promedio_usd": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_ventas_tienda_mes",
+			          "ConceptualProperty": "Ticket promedio USD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ticket promedio (USD)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_fecha.anio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_fecha",
+			          "ConceptualProperty": "anio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Año": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_fecha.inicio_mes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_fecha",
+			          "ConceptualProperty": "inicio_mes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_fecha.mes_abrev": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_fecha",
+			          "ConceptualProperty": "mes_abrev"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_fecha.fecha": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_fecha",
+			          "ConceptualProperty": "fecha"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Semana": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_tienda.canal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_tienda",
+			          "ConceptualProperty": "canal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Canal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_tienda.nombre_actual": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_tienda",
+			          "ConceptualProperty": "nombre_actual"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tienda": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_producto.producto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_producto",
+			          "ConceptualProperty": "producto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Producto": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_producto.familia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_producto",
+			          "ConceptualProperty": "familia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Familia": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_categoria.familia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_categoria",
+			          "ConceptualProperty": "familia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Familia": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_poblacion_condado.litros_por_habitante_12_meses": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_poblacion_condado",
+			          "ConceptualProperty": "Litros por habitante (12 meses)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Litros por habitante": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_segmento.segmento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_segmento",
+			          "ConceptualProperty": "segmento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Segmento": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Segmento (D2)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_segmento.nivel_servicio_corto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_segmento",
+			          "ConceptualProperty": "nivel_servicio_corto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Servicio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.pedidos_12m": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Pedidos 12M"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pedidos en 12 meses": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Pedidos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.venta_12m_usd": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Venta 12M (USD)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Venta 12 meses (USD)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Venta 12M": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.participación_cuentas_clave_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Participación cuentas clave %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Venta de cuentas clave": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.tiendas_segmentadas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Tiendas segmentadas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tiendas segmentadas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Tiendas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.participación_de_venta_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Participación de venta %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% de la venta": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.venta_12m_por_tienda_mediana": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Venta 12M por tienda (mediana)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Venta por tienda (mediana)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.pedidos_12m_mediana": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Pedidos 12M (mediana)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pedidos (mediana)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.ticket_promedio_mediana": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Ticket promedio (mediana)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ticket (mediana)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.productos_distintos_mediana": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Productos distintos (mediana)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Productos (mediana)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.precio_por_litro_segmento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Precio por litro (segmento)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "USD por litro": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.segmento_de_la_tienda": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Segmento de la tienda"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Segmento": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.nivel_de_servicio_de_la_tienda": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Nivel de servicio de la tienda"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Servicio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_segmento_tienda.distancia_al_centroide": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_segmento_tienda",
+			          "ConceptualProperty": "Distancia al centroide"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Dist. centroide": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.silueta_kmeans": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "Silueta k-means"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Silueta (k = 3)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.wape_prueba_modelo_elegido": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "WAPE prueba (modelo elegido)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WAPE en prueba (elegido)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.wape_prueba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "WAPE prueba"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WAPE": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.mape_prueba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "MAPE prueba"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "MAPE": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.rmse_prueba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "RMSE prueba"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "RMSE (L)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.mae_prueba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "MAE prueba"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "MAE (L)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.sesgo_prueba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "Sesgo prueba"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sesgo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.cobertura_95__prueba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "Cobertura 95 % prueba"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cobertura 95 %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.wape_validación_cruzada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "WAPE validación cruzada"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WAPE val. cruzada": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.recall_nivel_alto_prueba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "Recall nivel Alto (prueba)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Recall nivel Alto (prueba)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.politica": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "politica"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Política": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.recall": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "Recall"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Recall": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrica_modelo.precisión": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrica_modelo",
+			          "ConceptualProperty": "Precisión"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Precisión": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_pronostico.modelo_elegido_d1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_pronostico",
+			          "ConceptualProperty": "Modelo elegido D1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Modelo elegido (menor WAPE)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_pronostico.total_13_semanas_modelo_elegido": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_pronostico",
+			          "ConceptualProperty": "Total 13 semanas (modelo elegido)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Plan 13 semanas (litros)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_pronostico.total_13_semanas_prophet": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_pronostico",
+			          "ConceptualProperty": "Total 13 semanas Prophet"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Prophet 13 semanas (litros)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_pronostico.ingenuo_estacional": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_pronostico",
+			          "ConceptualProperty": "Ingenuo estacional"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ingenuo (elegido)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Ingenuo estacional": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_pronostico.prophet": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_pronostico",
+			          "ConceptualProperty": "Prophet"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Prophet": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_pronostico.arima": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_pronostico",
+			          "ConceptualProperty": "ARIMA"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ARIMA": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_pronostico.arima_límite_inferior_95_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_pronostico",
+			          "ConceptualProperty": "ARIMA límite inferior 95 %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inf. 95 %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_pronostico.arima_límite_superior_95_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_pronostico",
+			          "ConceptualProperty": "ARIMA límite superior 95 %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sup. 95 %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_pronostico.real_litros": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_pronostico",
+			          "ConceptualProperty": "Real (litros)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Real": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_pronostico.prophet_límite_inferior_95_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_pronostico",
+			          "ConceptualProperty": "Prophet límite inferior 95 %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Prophet: límite inferior 95 %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_pronostico.prophet_límite_superior_95_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_pronostico",
+			          "ConceptualProperty": "Prophet límite superior 95 %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Prophet: límite superior 95 %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_modelo.algoritmo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_modelo",
+			          "ConceptualProperty": "algoritmo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Modelo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_riesgo_tienda.tiendas_en_nivel_alto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_riesgo_tienda",
+			          "ConceptualProperty": "Tiendas en nivel Alto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "En nivel Alto": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_riesgo_tienda.tiendas_evaluadas_vigente": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_riesgo_tienda",
+			          "ConceptualProperty": "Tiendas evaluadas (vigente)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tiendas evaluadas (vigente)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_riesgo_tienda.tiendas_en_nivel_medio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_riesgo_tienda",
+			          "ConceptualProperty": "Tiendas en nivel Medio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "En nivel Medio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_riesgo_tienda.nivel_de_riesgo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_riesgo_tienda",
+			          "ConceptualProperty": "Nivel de riesgo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nivel": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_riesgo_tienda.puntaje_de_riesgo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_riesgo_tienda",
+			          "ConceptualProperty": "Puntaje de riesgo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Puntaje": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_riesgo_tienda.segmento_de_la_tienda_evaluada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_riesgo_tienda",
+			          "ConceptualProperty": "Segmento de la tienda evaluada"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Segmento (D2)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_riesgo_tienda.acción_sugerida": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_riesgo_tienda",
+			          "ConceptualProperty": "Acción sugerida"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Acción sugerida": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_riesgo_tienda.tiendas_por_segmento_vigente": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_riesgo_tienda",
+			          "ConceptualProperty": "Tiendas por segmento (vigente)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tiendas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_riesgo_tienda.tasa_de_caída_prueba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_riesgo_tienda",
+			          "ConceptualProperty": "Tasa de caída (prueba)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tasa de caída": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_riesgo_tienda.casos_prueba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_riesgo_tienda",
+			          "ConceptualProperty": "Casos (prueba)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Casos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_riesgo_tienda.caídas_observadas_prueba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_riesgo_tienda",
+			          "ConceptualProperty": "Caídas observadas (prueba)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Caídas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_nivel_riesgo.nivel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_nivel_riesgo",
+			          "ConceptualProperty": "nivel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nivel (D4)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Nivel de riesgo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

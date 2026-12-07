@@ -1,0 +1,37 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-BO
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_fecha", "dim_tienda", "dim_producto", "dim_categoria", "dim_proveedor", "dim_geografia", "dim_condado", "dim_modelo", "dim_metrica", "dim_serie", "dim_segmento", "dim_nivel_riesgo", "fact_ventas", "fact_ventas_tienda_mes", "fact_poblacion_condado", "fact_pronostico", "fact_metrica_modelo", "fact_segmento_tienda", "fact_riesgo_tienda"]
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table dim_fecha
+ref table dim_tienda
+ref table dim_producto
+ref table dim_categoria
+ref table dim_proveedor
+ref table dim_geografia
+ref table dim_condado
+ref table dim_modelo
+ref table dim_metrica
+ref table dim_serie
+ref table dim_segmento
+ref table dim_nivel_riesgo
+ref table fact_ventas
+ref table fact_ventas_tienda_mes
+ref table fact_poblacion_condado
+ref table fact_pronostico
+ref table fact_metrica_modelo
+ref table fact_segmento_tienda
+ref table fact_riesgo_tienda
+
+ref cultureInfo es-MX
+

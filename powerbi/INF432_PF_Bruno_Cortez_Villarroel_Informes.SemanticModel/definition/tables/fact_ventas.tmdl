@@ -1,0 +1,320 @@
+table fact_ventas
+	lineageTag: 5ce452fd-f4c0-4cb2-83b0-d3bd75c0460b
+
+	/// Venta neta en dólares (las devoluciones restan).
+	measure 'Venta USD' = SUM ( fact_ventas[venta_usd] )
+		formatString: \$#,0
+		displayFolder: D3 · Ventas
+		lineageTag: 03bc8113-8dbe-4aaf-8fe8-450273b52a37
+
+	/// Litros vendidos.
+	measure 'Litros vendidos' = SUM ( fact_ventas[litros] )
+		formatString: #,0
+		displayFolder: D3 · Ventas
+		lineageTag: 4f836080-baad-425c-9cb9-218685ebc6e1
+
+	/// Botellas vendidas.
+	measure 'Botellas vendidas' = SUM ( fact_ventas[botellas] )
+		formatString: #,0
+		displayFolder: D3 · Ventas
+		lineageTag: d7b8b481-2241-4af4-a29c-f4399c65920f
+
+	/// Venta menos costo del Estado; la fuente publica el costo desde el 2025-07-01 (antes es NULL).
+	measure 'Margen USD' = SUM ( fact_ventas[margen_usd] )
+		formatString: \$#,0
+		displayFolder: D3 · Ventas
+		lineageTag: dbd54eb0-16cc-4922-8a8f-495e2eeb2efb
+
+	/// Margen USD / venta de las líneas con costo publicado (desde el 2025-07-01); sin costo no hay margen.
+	measure 'Margen %' = DIVIDE ( [Margen USD], CALCULATE ( [Venta USD], NOT ISBLANK ( fact_ventas[costo_usd] ) ) )
+		formatString: 0.0%
+		displayFolder: D3 · Ventas
+		lineageTag: 709adf51-4d76-4c09-bc3a-36e39d6dbba4
+
+	/// Venta USD / Litros.
+	measure 'Precio medio por litro' = DIVIDE ( [Venta USD], [Litros vendidos] )
+		formatString: \$#,0.00
+		displayFolder: D3 · Ventas
+		lineageTag: f05f9d14-e17c-4b85-b029-7311798efbb0
+
+	/// Tiendas distintas (por tienda_id, todas sus versiones SCD2) con al menos una línea de venta.
+	measure 'Tiendas con compra' = COUNTROWS ( SUMMARIZE ( fact_ventas, dim_tienda[tienda_id] ) )
+		formatString: #,0
+		displayFolder: D3 · Ventas
+		lineageTag: 0337ee0a-3cbf-4250-901c-7d1feef5180e
+
+	/// Última fecha con ventas en Oro; cierra las ventanas de 12 meses.
+	measure 'Fecha del último dato' =
+			VAR k = CALCULATE ( MAX ( fact_ventas[fecha_key] ), REMOVEFILTERS () )
+			RETURN DATE ( INT ( k / 10000 ), MOD ( INT ( k / 100 ), 100 ), MOD ( k, 100 ) )
+		formatString: yyyy-mm-dd
+		displayFolder: D3 · Ventas
+		lineageTag: 5b0926fc-58d0-40f1-9c0b-de529e4357c4
+
+	/// Venta de los 12 meses que terminan en la fecha del último dato (no depende de los filtros de fecha).
+	measure 'Venta 12 meses' =
+			VAR fin = [Fecha del último dato]
+			VAR ini = EDATE ( fin, -12 ) + 1
+			RETURN CALCULATE ( [Venta USD], REMOVEFILTERS ( dim_fecha ), DATESBETWEEN ( dim_fecha[fecha], ini, fin ) )
+		formatString: \$#,0
+		displayFolder: D3 · Ventas
+		lineageTag: f96ca2d8-ac10-4921-aac7-b44ef1eb68fa
+
+	/// Venta de los 12 meses previos a la ventana de 12 meses.
+	measure 'Venta 12 meses anteriores' =
+			VAR fin = EDATE ( [Fecha del último dato], -12 )
+			VAR ini = EDATE ( fin, -12 ) + 1
+			RETURN CALCULATE ( [Venta USD], REMOVEFILTERS ( dim_fecha ), DATESBETWEEN ( dim_fecha[fecha], ini, fin ) )
+		formatString: \$#,0
+		displayFolder: D3 · Ventas
+		lineageTag: c577b108-5860-475c-ab21-7dbcf819b1cf
+
+	/// KPI de D3: (venta 12 meses − venta 12 meses anteriores) / venta 12 meses anteriores.
+	measure 'Crecimiento interanual 12M %' = DIVIDE ( [Venta 12 meses] - [Venta 12 meses anteriores], [Venta 12 meses anteriores] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: D3 · Ventas
+		lineageTag: f5830f5e-1ae9-476a-884a-23f8d73704aa
+
+	/// Litros de los últimos 12 meses.
+	measure 'Litros 12 meses' =
+			VAR fin = [Fecha del último dato]
+			VAR ini = EDATE ( fin, -12 ) + 1
+			RETURN CALCULATE ( [Litros vendidos], REMOVEFILTERS ( dim_fecha ), DATESBETWEEN ( dim_fecha[fecha], ini, fin ) )
+		formatString: #,0
+		displayFolder: D3 · Ventas
+		lineageTag: a4447207-b01e-4edb-9aa2-720ef91d6bd2
+
+	/// USD por litro de los últimos 12 meses.
+	measure 'Precio por litro 12 meses' =
+			VAR fin = [Fecha del último dato]
+			VAR ini = EDATE ( fin, -12 ) + 1
+			RETURN CALCULATE ( [Precio medio por litro], REMOVEFILTERS ( dim_fecha ), DATESBETWEEN ( dim_fecha[fecha], ini, fin ) )
+		formatString: \$#,0.00
+		displayFolder: D3 · Ventas
+		lineageTag: 063b07fb-dfc2-401a-a2a7-705a1502c2cc
+
+	/// Margen % de los últimos 12 meses (líneas con costo publicado).
+	measure 'Margen % 12 meses' =
+			VAR fin = [Fecha del último dato]
+			VAR ini = EDATE ( fin, -12 ) + 1
+			RETURN CALCULATE ( [Margen %], REMOVEFILTERS ( dim_fecha ), DATESBETWEEN ( dim_fecha[fecha], ini, fin ) )
+		formatString: 0.0%
+		displayFolder: D3 · Ventas
+		lineageTag: ba77467c-c1c5-44d0-b283-b80ea8de8b97
+
+	/// Venta en miles de dólares, para la matriz por familia y año.
+	measure 'Venta (miles USD)' = DIVIDE ( [Venta USD], 1000 )
+		formatString: #,0
+		displayFolder: D3 · Ventas
+		lineageTag: 6264943b-c4d3-4bf2-aa68-2adb032dd419
+
+	/// Venta del mismo período del año anterior, solo para fechas que ya tienen datos.
+	measure 'Venta año anterior' =
+			VAR fin = [Fecha del último dato]
+			VAR fechas = FILTER ( VALUES ( dim_fecha[fecha] ), dim_fecha[fecha] <= fin )
+			RETURN CALCULATE ( [Venta USD], SAMEPERIODLASTYEAR ( fechas ) )
+		formatString: \$#,0
+		displayFolder: D3 · Ventas
+		lineageTag: cdaff65b-9346-43f4-a095-912e24d83416
+
+	/// Crecimiento frente al mismo período del año anterior.
+	measure 'Crecimiento interanual %' =
+			VAR ant = [Venta año anterior]
+			RETURN IF ( NOT ISBLANK ( ant ), DIVIDE ( [Venta USD] - ant, ant ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: D3 · Ventas
+		lineageTag: 16cb2de2-e042-49d2-8721-a6f61c712379
+
+	/// Productos (producto_id) con venta neta positiva en los últimos 12 meses.
+	measure 'Productos con venta (12 meses)' = COUNTROWS ( FILTER ( ADDCOLUMNS ( VALUES ( dim_producto[producto_id] ), "@v", [Venta 12 meses] ), [@v] > 0 ) )
+		formatString: #,0
+		displayFolder: D3 · Pareto
+		lineageTag: 1e2b4761-cf5a-4681-af0c-5ca9bf010bbf
+
+	/// Menor número de productos que, ordenados de mayor a menor venta de 12 meses, suman el 80 % de esa venta (clase A de la consulta C2).
+	measure 'Productos para el 80 % (12 meses)' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_producto[producto_id] ), "@v", [Venta 12 meses] ), [@v] > 0 )
+			VAR objetivo = 0.8 * SUMX ( t, [@v] )
+			VAR n = COUNTROWS ( t )
+			VAR lo0 = 0
+			VAR hi0 = n
+			VAR m1 = INT ( ( lo0 + hi0 ) / 2 )
+			VAR ok1 = IF ( m1 > 0, SUMX ( TOPN ( m1, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo1 = IF ( ok1, lo0, m1 )
+			VAR hi1 = IF ( ok1, m1, hi0 )
+			VAR m2 = INT ( ( lo1 + hi1 ) / 2 )
+			VAR ok2 = IF ( m2 > 0, SUMX ( TOPN ( m2, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo2 = IF ( ok2, lo1, m2 )
+			VAR hi2 = IF ( ok2, m2, hi1 )
+			VAR m3 = INT ( ( lo2 + hi2 ) / 2 )
+			VAR ok3 = IF ( m3 > 0, SUMX ( TOPN ( m3, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo3 = IF ( ok3, lo2, m3 )
+			VAR hi3 = IF ( ok3, m3, hi2 )
+			VAR m4 = INT ( ( lo3 + hi3 ) / 2 )
+			VAR ok4 = IF ( m4 > 0, SUMX ( TOPN ( m4, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo4 = IF ( ok4, lo3, m4 )
+			VAR hi4 = IF ( ok4, m4, hi3 )
+			VAR m5 = INT ( ( lo4 + hi4 ) / 2 )
+			VAR ok5 = IF ( m5 > 0, SUMX ( TOPN ( m5, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo5 = IF ( ok5, lo4, m5 )
+			VAR hi5 = IF ( ok5, m5, hi4 )
+			VAR m6 = INT ( ( lo5 + hi5 ) / 2 )
+			VAR ok6 = IF ( m6 > 0, SUMX ( TOPN ( m6, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo6 = IF ( ok6, lo5, m6 )
+			VAR hi6 = IF ( ok6, m6, hi5 )
+			VAR m7 = INT ( ( lo6 + hi6 ) / 2 )
+			VAR ok7 = IF ( m7 > 0, SUMX ( TOPN ( m7, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo7 = IF ( ok7, lo6, m7 )
+			VAR hi7 = IF ( ok7, m7, hi6 )
+			VAR m8 = INT ( ( lo7 + hi7 ) / 2 )
+			VAR ok8 = IF ( m8 > 0, SUMX ( TOPN ( m8, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo8 = IF ( ok8, lo7, m8 )
+			VAR hi8 = IF ( ok8, m8, hi7 )
+			VAR m9 = INT ( ( lo8 + hi8 ) / 2 )
+			VAR ok9 = IF ( m9 > 0, SUMX ( TOPN ( m9, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo9 = IF ( ok9, lo8, m9 )
+			VAR hi9 = IF ( ok9, m9, hi8 )
+			VAR m10 = INT ( ( lo9 + hi9 ) / 2 )
+			VAR ok10 = IF ( m10 > 0, SUMX ( TOPN ( m10, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo10 = IF ( ok10, lo9, m10 )
+			VAR hi10 = IF ( ok10, m10, hi9 )
+			VAR m11 = INT ( ( lo10 + hi10 ) / 2 )
+			VAR ok11 = IF ( m11 > 0, SUMX ( TOPN ( m11, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo11 = IF ( ok11, lo10, m11 )
+			VAR hi11 = IF ( ok11, m11, hi10 )
+			VAR m12 = INT ( ( lo11 + hi11 ) / 2 )
+			VAR ok12 = IF ( m12 > 0, SUMX ( TOPN ( m12, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo12 = IF ( ok12, lo11, m12 )
+			VAR hi12 = IF ( ok12, m12, hi11 )
+			VAR m13 = INT ( ( lo12 + hi12 ) / 2 )
+			VAR ok13 = IF ( m13 > 0, SUMX ( TOPN ( m13, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo13 = IF ( ok13, lo12, m13 )
+			VAR hi13 = IF ( ok13, m13, hi12 )
+			VAR m14 = INT ( ( lo13 + hi13 ) / 2 )
+			VAR ok14 = IF ( m14 > 0, SUMX ( TOPN ( m14, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo14 = IF ( ok14, lo13, m14 )
+			VAR hi14 = IF ( ok14, m14, hi13 )
+			VAR m15 = INT ( ( lo14 + hi14 ) / 2 )
+			VAR ok15 = IF ( m15 > 0, SUMX ( TOPN ( m15, t, [@v], DESC, dim_producto[producto_id], ASC ), [@v] ) >= objetivo, FALSE () )
+			VAR lo15 = IF ( ok15, lo14, m15 )
+			VAR hi15 = IF ( ok15, m15, hi14 )
+			RETURN IF ( n > 0, hi15 )
+		formatString: #,0
+		displayFolder: D3 · Pareto
+		lineageTag: 9671226e-6929-42fd-8db2-732f805a0e72
+
+	/// KPI de D3: % de los productos con venta que suman el 80 % de la venta de 12 meses.
+	measure 'Concentración de Pareto (12 meses)' = DIVIDE ( [Productos para el 80 % (12 meses)], [Productos con venta (12 meses)] )
+		formatString: 0.0%
+		displayFolder: D3 · Pareto
+		lineageTag: eca948e3-d9cf-4474-bde9-3827a1d0e64b
+
+	column fecha_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5028fadd-4e41-4edc-a85b-e2b63df4e28c
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+	column tienda_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b481200d-b3ea-4ced-a767-761192c5265b
+		summarizeBy: none
+		sourceColumn: tienda_key
+
+	column producto_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d049f4f-4cd3-42f8-8a96-c63ff96c72dd
+		summarizeBy: none
+		sourceColumn: producto_key
+
+	column categoria_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a516d498-eb7b-4682-b0ae-720d7e6e5816
+		summarizeBy: none
+		sourceColumn: categoria_key
+
+	column proveedor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 893ad6e2-e067-47e6-90f0-eed7239642f8
+		summarizeBy: none
+		sourceColumn: proveedor_key
+
+	column geografia_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 612b1db3-a5ed-4dbd-a556-8682a9b1bf7e
+		summarizeBy: none
+		sourceColumn: geografia_key
+
+	column botellas
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ad1ebd90-8deb-447c-9825-82b945ad1dc0
+		summarizeBy: none
+		sourceColumn: botellas
+
+	column litros
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: faaa0ef0-388e-4333-a42d-82ffafb7ec3c
+		summarizeBy: none
+		sourceColumn: litros
+
+	column venta_usd
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: fca5b849-45d0-4d36-b77a-7e1a83fcfcd5
+		summarizeBy: none
+		sourceColumn: venta_usd
+
+	column costo_usd
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 1e5ff1a7-c36f-4f54-9799-36c094cda7f8
+		summarizeBy: none
+		sourceColumn: costo_usd
+
+	column margen_usd
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: f03890b1-6ca9-4377-9ca2-59ec460ad6ad
+		summarizeBy: none
+		sourceColumn: margen_usd
+
+	column es_devolucion
+		dataType: boolean
+		isHidden
+		lineageTag: c07ee6a4-aa65-4175-ac7a-bc1bd46e45c6
+		summarizeBy: none
+		sourceColumn: es_devolucion
+
+	partition fact_ventas = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="fact_ventas",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"fecha_key", "tienda_key", "producto_key", "categoria_key", "proveedor_key", "geografia_key", "botellas", "litros", "venta_usd", "costo_usd", "margen_usd", "es_devolucion"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

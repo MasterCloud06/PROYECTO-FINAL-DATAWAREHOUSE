@@ -1,0 +1,66 @@
+table dim_segmento
+	lineageTag: 5c7c4bd1-b019-4da6-b568-dea8522c6fc3
+
+	column segmento_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e54e1a52-ed63-41e3-8f3f-449ab84cac8c
+		summarizeBy: none
+		sourceColumn: segmento_key
+
+	column modelo_codigo
+		dataType: string
+		lineageTag: 27b7c674-a200-432a-8389-e40a8a6d94f0
+		summarizeBy: none
+		sourceColumn: modelo_codigo
+
+	column cluster_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ea43fd4a-ee98-456f-b528-e5b042aed022
+		summarizeBy: none
+		sourceColumn: cluster_id
+
+	column segmento
+		dataType: string
+		lineageTag: 41ddc886-2b44-4f43-a17a-b8978c58b5e7
+		summarizeBy: none
+		sourceColumn: segmento
+		sortByColumn: cluster_id
+
+	column descripcion
+		dataType: string
+		lineageTag: 04f54cf1-a58a-4a56-b4a9-46ac3f46e55a
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	column nivel_servicio
+		dataType: string
+		lineageTag: 5436086a-f285-4687-a5a3-0a6283dd90d0
+		summarizeBy: none
+		sourceColumn: nivel_servicio
+
+	/// Nivel de servicio (Oro, Plata o Bronce) tomado del texto de dim_segmento.
+	column nivel_servicio_corto =
+			VAR t = dim_segmento[nivel_servicio]
+			VAR p = SEARCH ( ":", t, 1, 0 )
+			RETURN IF ( p > 0, LEFT ( t, p - 1 ), "Sin nivel" )
+		dataType: string
+		lineageTag: 54b95527-cda5-4624-8f2a-fb73a7926e6c
+		summarizeBy: none
+
+	partition dim_segmento = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_segmento",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"segmento_key", "modelo_codigo", "cluster_id", "segmento", "descripcion", "nivel_servicio"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

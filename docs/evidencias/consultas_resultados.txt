@@ -1,0 +1,200 @@
+=============== sql/04_consultas/01_familias_por_anio_rollup.sql
+Changed database context to 'DW_AMBAR'.
+anio|familia|venta_usd_ene_nov|litros_ene_nov|participacion_pct|variacion_interanual_pct
+----|-------|-----------------|--------------|-----------------|------------------------
+2021|Whisky|7369888|293151|32.8|NULL
+2021|Vodka|5370877|441645|23.9|NULL
+2021|Licores y cordiales|2680903|137883|11.9|NULL
+2021|Tequila y mezcal|1874994|70816|8.3|NULL
+2021|Ron|1673817|122362|7.4|NULL
+2021|Brandy|1286708|36806|5.7|NULL
+2021|Ginebra|929006|53615|4.1|NULL
+2021|Especialidades y otros|791186|27635|3.5|NULL
+2021|Cócteles listos (RTD)|510822|61726|2.3|NULL
+2021|— Subtotal del año —|22488201|1245639|100.0|NULL
+2022|Whisky|7144101|277817|31.9|-3.1
+2022|Vodka|5323825|424529|23.8|-.9
+2022|Licores y cordiales|2879006|141166|12.9|7.4
+2022|Tequila y mezcal|2117497|70367|9.5|12.9
+2022|Ron|1567774|110218|7.0|-6.3
+2022|Especialidades y otros|989285|32384|4.4|25.0
+2022|Brandy|966195|29067|4.3|-24.9
+2022|Ginebra|921526|52356|4.1|-.8
+2022|Cócteles listos (RTD)|479353|53558|2.1|-6.2
+2022|— Subtotal del año —|22388563|1191461|100.0|-.4
+2023|Whisky|7549371|275389|32.3|5.7
+2023|Vodka|5565149|445503|23.8|4.5
+2023|Licores y cordiales|3051142|144511|13.1|6.0
+2023|Tequila y mezcal|2499760|80676|10.7|18.1
+2023|Ron|1629134|112030|7.0|3.9
+2023|Ginebra|940448|50180|4.0|2.1
+2023|Especialidades y otros|833310|28783|3.6|-15.8
+2023|Brandy|785217|26289|3.4|-18.7
+2023|Cócteles listos (RTD)|489857|55579|2.1|2.2
+2023|— Subtotal del año —|23343387|1218940|100.0|4.3
+2024|Whisky|7294834|269803|32.1|-3.4
+2024|Vodka|5355679|433538|23.6|-3.8
+2024|Licores y cordiales|2925677|134612|12.9|-4.1
+2024|Tequila y mezcal|2456464|75301|10.8|-1.7
+2024|Ron|1457579|96295|6.4|-10.5
+2024|Especialidades y otros|1061444|40869|4.7|27.4
+2024|Ginebra|978764|51153|4.3|4.1
+2024|Brandy|644646|23718|2.8|-17.9
+2024|Cócteles listos (RTD)|532540|56449|2.3|8.7
+2024|— Subtotal del año —|22707627|1181739|100.0|-2.7
+2025|Whisky|6674308|243526|30.9|-8.5
+2025|Vodka|5179427|425304|24.0|-3.3
+2025|Licores y cordiales|2937874|130422|13.6|.4
+2025|Tequila y mezcal|2405841|73779|11.2|-2.1
+2025|Ron|1353148|91303|6.3|-7.2
+2025|Especialidades y otros|935048|35756|4.3|-11.9
+2025|Ginebra|898631|47495|4.2|-8.2
+2025|Cócteles listos (RTD)|617103|58352|2.9|15.9
+2025|Brandy|568277|21173|2.6|-11.8
+2025|— Subtotal del año —|21569657|1127111|100.0|-5.0
+2026|Whisky|7127994|253177|31.7|6.8
+2026|Vodka|5357308|435571|23.8|3.4
+2026|Licores y cordiales|3175627|134101|14.1|8.1
+2026|Tequila y mezcal|2346366|72350|10.4|-2.5
+2026|Ron|1383625|92108|6.2|2.3
+2026|Especialidades y otros|1093923|41095|4.9|17.0
+2026|Ginebra|855703|45464|3.8|-4.8
+2026|Brandy|596281|21137|2.7|4.9
+2026|Cócteles listos (RTD)|555110|55465|2.5|-10.0
+2026|— Subtotal del año —|22491936|1150467|100.0|4.3
+Total 2021-2026|— Total general —|134989372|7115358|100.0|NULL
+=============== sql/04_consultas/02_pareto_productos_abc.sql
+Changed database context to 'DW_AMBAR'.
+ranking|producto_id|descripcion|familia|segmento_precio|venta_usd_12m|pct|pct_acumulado|clase_abc
+-------|-----------|-----------|-------|---------------|-------------|---|-------------|---------
+1|38177|TITOS HANDMADE VODKA|Vodka|Estándar|678620|2.71|2.7|A
+2|38178|TITOS HANDMADE VODKA|Vodka|Estándar|640195|2.56|5.3|A
+3|38176|TITOS HANDMADE VODKA|Vodka|Estándar|399105|1.60|6.9|A
+4|17206|CEDAR RIDGE BOURBON|Whisky|Premium|384703|1.54|8.4|A
+5|936600|KIRKLAND SIGNATURE AMERICAN VODKA|Vodka|Económico|298013|1.19|9.6|A
+6|15626|JAMESON|Whisky|Premium|270196|1.08|10.7|A
+7|65013|FIREBALL CINNAMON WHISKEY MINI SLEEVE|Licores y cordiales|Súper premium|236538|.95|11.6|A
+8|11788|BLACK VELVET|Whisky|Económico|223824|.89|12.5|A
+9|1799|CAPTAIN MORGAN ORIGINAL SPICED BARREL PET|Ron|Económico|199630|.80|13.3|A
+10|26826|JACK DANIELS OLD #7 BLACK LABEL|Whisky|Estándar|188551|.75|14.1|A
+11|43337|CAPTAIN MORGAN ORIGINAL SPICED|Ron|Estándar|185403|.74|14.8|A
+12|36889|BARTON NATURALS VODKA|Vodka|Económico|175738|.70|15.5|A
+13|35317|BARTON VODKA|Vodka|Económico|175474|.70|16.2|A
+14|10807|CROWN ROYAL REGAL APPLE|Whisky|Premium|169761|.68|16.9|A
+15|69947|RUMPLE MINZE PEPPERMINT SCHNAPPS LIQUEUR|Licores y cordiales|Estándar|154017|.62|17.5|A
+clase_abc|productos|pct_productos|venta_usd_12m|pct_venta|desde|hasta
+---------|---------|-------------|-------------|---------|-----|-----
+A|637|16.4|20016727|80.0|2025-12-01|2026-11-30
+B|1065|27.5|3746762|15.0|2025-12-01|2026-11-30
+C|2177|56.1|1250363|5.0|2025-12-01|2026-11-30
+Total|3879|100.0|25013852|100.0|2025-12-01|2026-11-30
+=============== sql/04_consultas/03_tendencia_semanal_medias_moviles.sql
+Changed database context to 'DW_AMBAR'.
+Warning: Null value is eliminated by an aggregate or other SET operation.
+semana|litros|media_movil_4s|media_movil_13s|litros_hace_52s|variacion_interanual_pct|feriado
+------|------|--------------|---------------|---------------|------------------------|-------
+2026-11-23|20701|24134|27077|20772|-.3|Viernes posterior a Acción de Gracias
+2026-11-16|23924|25836|28272|31206|-23.3|NULL
+2026-11-09|24083|26897|28229|20467|17.7|Día de los Veteranos
+2026-11-02|27829|27112|28243|33917|-17.9|NULL
+2026-10-26|27509|27741|27960|29166|-5.7|NULL
+2026-10-19|28165|26543|27586|24109|16.8|NULL
+2026-10-12|24945|24422|26520|25994|-4.0|NULL
+2026-10-05|30345|25802|26212|25877|17.3|NULL
+2026-09-28|22716|26915|25919|22054|3.0|NULL
+2026-09-21|19684|30447|26077|24085|-18.3|NULL
+2026-09-14|30463|34584|26874|24044|26.7|NULL
+2026-09-07|34797|32810|25789|22848|52.3|Labor Day
+2026-08-31|36844|30178|24593|21362|72.5|NULL
+tipo_semana|semanas|indice_semana|indice_semana_siguiente
+-----------|-------|-------------|-----------------------
+Con feriado|45|101.0|91.8
+Después de un feriado|40|90.5|98.1
+Normal|222|101.5|102.0
+Todas|307|100.0|100.0
+anio|semanas|litros_promedio_semana|variacion_pct
+----|-------|----------------------|-------------
+2021|47|26323|NULL
+2022|47|24986|-5.1
+2023|47|25622|2.5
+2024|47|24533|-4.3
+2025|46|23839|-2.8
+2026|47|24249|1.7
+semana_iso|anios|indice_estacional|primera_vez
+----------|-----|-----------------|-----------
+35|5|144.1|2021-08-30
+14|5|140.6|2021-04-05
+45|5|133.1|2021-11-08
+26|5|128.2|2021-06-28
+34|5|124.1|2021-08-23
+=============== sql/04_consultas/04_canal_por_anio_cube.sql
+Changed database context to 'DW_AMBAR'.
+nivel|canal|anio|tiendas|pedidos|venta_usd_ene_nov|ticket_promedio_usd|usd_por_litro|participacion_en_su_anio_pct
+-----|-----|----|-------|-------|-----------------|-------------------|-------------|----------------------------
+Total del canal|Conveniencia y combustible|(todos)|53|7896|12353300|1565|22.24|9.2
+Canal × año|Conveniencia y combustible|2025|40|1467|2162005|1474|23.57|10.0
+Canal × año|Conveniencia y combustible|2026|45|1710|2342930|1370|24.52|10.4
+Total del canal|Farmacia|(todos)|8|1405|5168268|3678|18.75|3.8
+Canal × año|Farmacia|2025|8|260|851306|3274|19.12|3.9
+Canal × año|Farmacia|2026|8|260|795561|3060|18.81|3.5
+Total del canal|Hipermercado y club|(todos)|5|2097|19951203|9514|15.40|14.8
+Canal × año|Hipermercado y club|2025|5|336|3184289|9477|15.77|14.8
+Canal × año|Hipermercado y club|2026|5|337|3284809|9747|16.28|14.6
+Total del canal|Licorería y tabaco|(todos)|28|10674|56384624|5282|18.96|41.8
+Canal × año|Licorería y tabaco|2025|22|1689|9010604|5335|18.57|41.8
+Canal × año|Licorería y tabaco|2026|23|2026|9399519|4639|18.63|41.8
+Total del canal|Otro|(todos)|3|193|257486|1334|28.07|.2
+Canal × año|Otro|2025|1|1|2774|2774|15.73|.0
+Canal × año|Otro|2026|3|192|254712|1327|28.32|1.1
+Total del canal|Productor local|(todos)|2|283|1869828|6607|49.39|1.4
+Canal × año|Productor local|2025|1|44|290092|6593|52.49|1.3
+Canal × año|Productor local|2026|2|53|455615|8597|51.45|2.0
+Total del canal|Reparto a domicilio|(todos)|2|147|392790|2672|18.97|.3
+Canal × año|Reparto a domicilio|2025|1|23|35721|1553|16.85|.2
+Canal × año|Reparto a domicilio|2026|1|20|27407|1370|18.05|.1
+Total del canal|Supermercado|(todos)|11|6537|38611872|5907|19.84|28.6
+Canal × año|Supermercado|2025|11|1062|6032866|5681|20.38|28.0
+Canal × año|Supermercado|2026|11|1172|5931383|5061|20.67|26.4
+Total general|(todos)|(todos)|111|29232|134989372|4618|18.97|100.0
+Total del año|(todos)|2021|79|4332|22488201|5191|18.05|100.0
+Total del año|(todos)|2022|84|4459|22388563|5021|18.79|100.0
+Total del año|(todos)|2023|86|4859|23343387|4804|19.15|100.0
+Total del año|(todos)|2024|84|4930|22707627|4606|19.22|100.0
+Total del año|(todos)|2025|89|4882|21569657|4418|19.14|100.0
+Total del año|(todos)|2026|97|5770|22491936|3898|19.55|100.0
+=============== sql/04_consultas/05_tiendas_en_caida.sql
+Changed database context to 'DW_AMBAR'.
+ranking_caida|tienda_id|nombre_actual|canal|meses_activos_3m|venta_ultimos_3m|venta_mismos_3m_anio_anterior|variacion_pct
+-------------|---------|-------------|-----|----------------|----------------|-----------------------------|-------------
+1|10639|LONE TREE BP / LONE TREE|Conveniencia y combustible|0|0|16904|-100.0
+1|10340|URBAN FUEL / NORTH LIBERTY|Conveniencia y combustible|0|0|27264|-100.0
+1|5952|KWIK SPIRITS #537 / IOWA CITY|Licorería y tabaco|0|0|9933|-100.0
+1|5511|THE DEPOT NORTH LIBERTY|Conveniencia y combustible|0|0|5573|-100.0
+5|2844|CVS PHARMACY #8547 / IOWA CITY|Farmacia|1|1895|13209|-85.7
+6|10690|ASIA PLUS INC / IOWA CITY|Otro|1|1049|2774|-62.2
+7|10066|CVS / PHARMACY #8539 / IOWA CITY|Farmacia|1|1310|3093|-57.7
+8|4713|WALGREENS #10985 / CORALVILLE|Farmacia|2|6977|13094|-46.7
+9|4366|MAVERIK #5206 / TIFFIN|Conveniencia y combustible|3|7702|13893|-44.6
+10|4728|WALGREENS #05077 / IOWA CITY|Farmacia|3|8494|15038|-43.5
+11|5821|CASEY'S GENERAL STORE #3645 / LONE TREE|Conveniencia y combustible|3|11529|17974|-35.9
+12|10438|KWIK STAR #1213 / NORTH LIBERTY|Conveniencia y combustible|2|7128|10554|-32.5
+canal|tiendas_evaluadas|caida_mayor_50|caida_10_a_50|estable|crece_mas_10|tasa_caida_pct
+-----|-----------------|--------------|-------------|-------|------------|--------------
+Conveniencia y combustible|40|3|15|8|14|7.5
+Licorería y tabaco|21|1|3|6|11|4.8
+Supermercado|10|0|2|5|3|.0
+Farmacia|8|2|4|0|2|25.0
+Hipermercado y club|5|0|0|3|2|.0
+Otro|1|1|0|0|0|100.0
+Productor local|1|0|0|0|1|.0
+Reparto a domicilio|1|0|0|1|0|.0
+Total|87|7|24|23|33|8.0
+=============== sql/04_consultas/06_consumo_per_capita.sql
+Changed database context to 'DW_AMBAR'.
+anio|poblacion|litros|litros_por_habitante|usd_por_habitante|var_poblacion_pct|var_litros_pct|var_litros_por_hab_pct|litros_acumulados
+----|---------|------|--------------------|-----------------|-----------------|--------------|----------------------|-----------------
+2021|155142|1360965|8.77|159.44|NULL|NULL|NULL|1360965
+2022|156681|1301121|8.30|157.98|.99|-4.40|-5.34|2662086
+2023|157729|1328086|8.42|162.24|.67|2.07|1.39|3990171
+2024|158863|1291973|8.13|157.63|.72|-2.72|-3.41|5282145
+2025|160044|1244082|7.77|150.53|.74|-3.71|-4.42|6526226

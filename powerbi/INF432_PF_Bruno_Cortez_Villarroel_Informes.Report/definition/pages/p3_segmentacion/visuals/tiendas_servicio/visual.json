@@ -1,0 +1,216 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "tiendas_servicio",
+  "position": {
+    "x": 464,
+    "y": 392,
+    "z": 11000,
+    "height": 300,
+    "width": 800,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_tienda"
+                    }
+                  },
+                  "Property": "nombre_actual"
+                }
+              },
+              "queryRef": "dim_tienda.nombre_actual",
+              "nativeQueryRef": "nombre_actual",
+              "displayName": "Tienda"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Segmento de la tienda"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Segmento de la tienda",
+              "nativeQueryRef": "Segmento de la tienda",
+              "displayName": "Segmento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Nivel de servicio de la tienda"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Nivel de servicio de la tienda",
+              "nativeQueryRef": "Nivel de servicio de la tienda",
+              "displayName": "Servicio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Venta 12M (USD)"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Venta 12M (USD)",
+              "nativeQueryRef": "Venta 12M (USD)",
+              "displayName": "Venta 12M"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Pedidos 12M"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Pedidos 12M",
+              "nativeQueryRef": "Pedidos 12M",
+              "displayName": "Pedidos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Distancia al centroide"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Distancia al centroide",
+              "nativeQueryRef": "Distancia al centroide",
+              "displayName": "Dist. centroide"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_segmento_tienda"
+                  }
+                },
+                "Property": "Venta 12M (USD)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tiendas y nivel de servicio sugerido'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

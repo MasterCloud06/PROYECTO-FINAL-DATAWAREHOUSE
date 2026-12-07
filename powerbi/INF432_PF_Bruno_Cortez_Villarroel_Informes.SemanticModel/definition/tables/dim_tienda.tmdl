@@ -1,0 +1,127 @@
+table dim_tienda
+	lineageTag: 1e3762b6-c490-4dda-a6a6-a5be78e3c608
+
+	column tienda_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9065adca-8171-4bad-b873-2808c47a65f9
+		summarizeBy: none
+		sourceColumn: tienda_key
+
+	column tienda_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 625cc652-0928-4381-a9c1-82221af37719
+		summarizeBy: none
+		sourceColumn: tienda_id
+
+	column nombre_tienda
+		dataType: string
+		lineageTag: 196a5bc2-739e-4b3e-8907-d37649f836f0
+		summarizeBy: none
+		sourceColumn: nombre_tienda
+
+	column nombre_actual
+		dataType: string
+		lineageTag: 02f7c38e-eb1a-4567-ac97-813eb024d38e
+		summarizeBy: none
+		sourceColumn: nombre_actual
+
+	column cadena
+		dataType: string
+		lineageTag: c52b978d-2cc3-4546-824b-fe7f53a9eb0c
+		summarizeBy: none
+		sourceColumn: cadena
+
+	column canal
+		dataType: string
+		lineageTag: 29bc4a56-44a5-4f13-b2b7-87a0f258e63d
+		summarizeBy: none
+		sourceColumn: canal
+
+	column ciudad
+		dataType: string
+		lineageTag: 7688978d-af5e-4d1e-9bd5-d1dcc18a2636
+		summarizeBy: none
+		sourceColumn: ciudad
+
+	column codigo_postal
+		dataType: string
+		lineageTag: 7026c1ad-bbf0-4e5d-873d-394aa0f7b180
+		summarizeBy: none
+		sourceColumn: codigo_postal
+
+	column estado_licencia
+		dataType: string
+		lineageTag: 07359741-d103-4fcb-993c-43c655e2b73c
+		summarizeBy: none
+		sourceColumn: estado_licencia
+
+	column primera_compra
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0655d0c1-905e-4fd7-8f23-6f329279179f
+		summarizeBy: none
+		sourceColumn: primera_compra
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ultima_compra
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 97fdddfc-d294-484f-8e2b-e0672a47ba26
+		summarizeBy: none
+		sourceColumn: ultima_compra
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valido_desde
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 9997b138-d840-4211-a605-5ea4755e57d4
+		summarizeBy: none
+		sourceColumn: valido_desde
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valido_hasta
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: ffdb5d0b-ee35-45dc-86d9-503426c44d0a
+		summarizeBy: none
+		sourceColumn: valido_hasta
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column es_actual
+		dataType: boolean
+		isHidden
+		lineageTag: 75c6e564-f640-4f4a-9ce2-bcd47c4a869b
+		summarizeBy: none
+		sourceColumn: es_actual
+
+	column version
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6075db2f-1cf6-4d34-84e8-98459c76c01b
+		summarizeBy: none
+		sourceColumn: version
+
+	partition dim_tienda = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_tienda",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"tienda_key", "tienda_id", "nombre_tienda", "nombre_actual", "cadena", "canal", "ciudad", "codigo_postal", "estado_licencia", "primera_compra", "ultima_compra", "valido_desde", "valido_hasta", "es_actual", "version"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

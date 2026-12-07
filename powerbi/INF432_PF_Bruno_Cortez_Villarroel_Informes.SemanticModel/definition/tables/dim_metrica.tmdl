@@ -1,0 +1,49 @@
+table dim_metrica
+	lineageTag: da30124b-3e79-41ae-8854-e84ff16758b9
+
+	column metrica_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 803fa0c5-6731-4d2e-aaa0-3a52cd6b7806
+		summarizeBy: none
+		sourceColumn: metrica_key
+
+	column metrica_codigo
+		dataType: string
+		lineageTag: 86710b89-fe8f-4a0b-906b-366d19fdd82f
+		summarizeBy: none
+		sourceColumn: metrica_codigo
+
+	column nombre
+		dataType: string
+		lineageTag: c62b6d77-0e50-4651-adeb-9e8596530fd0
+		summarizeBy: none
+		sourceColumn: nombre
+
+	column formula
+		dataType: string
+		lineageTag: f33f98aa-f107-4b18-9813-69fc9df2ca8c
+		summarizeBy: none
+		sourceColumn: formula
+
+	column mejor_si
+		dataType: string
+		lineageTag: 77bb056b-e96c-4699-9342-4703cb078a20
+		summarizeBy: none
+		sourceColumn: mejor_si
+
+	partition dim_metrica = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_metrica",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"metrica_key", "metrica_codigo", "nombre", "formula", "mejor_si"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,145 @@
+﻿Resumen de los lotes 1 y 2 leído de DW_AMBAR (tablas control.* y conteos de gold), generado el 2026-12-06 con sqlcmd.
+lote_id|tipo|estado|inicio|fin|segundos|mensaje
+-------|----|------|------|---|--------|-------
+1|COMPLETA|EXITOSO|2026-12-06 01:58:42.868|2026-12-06 02:00:59.807|137|Carga completa en 137 s: 698515 líneas y 146702882.79 USD en gold.fact_ventas; 24 cifras de control, todas cuadran.
+2|COMPLETA|EXITOSO|2026-12-06 02:01:00.118|2026-12-06 02:03:14.020|134|Carga completa en 134 s: 698515 líneas y 146702882.79 USD en gold.fact_ventas; 24 cifras de control, todas cuadran.
+lote_id|capa|objeto_destino|filas_leidas|filas_insertadas|filas_actualizadas|filas_sin_cambio|filas_rechazadas|estado|duracion_seg
+-------|----|--------------|------------|----------------|------------------|----------------|----------------|------|------------
+1|BRONCE|bronze.iowa_ventas|769462|769462|NULL|NULL|0|EXITOSO|6.1
+1|BRONCE|bronze.iowa_productos_json|14124|14124|NULL|NULL|0|EXITOSO|.2
+1|BRONCE|bronze.iowa_tiendas|3122|3122|NULL|NULL|0|EXITOSO|.0
+1|BRONCE|bronze.censo_poblacion|3195|3195|NULL|NULL|0|EXITOSO|.1
+1|PLATA|silver.tiendas|3122|3122|NULL|NULL|0|EXITOSO|.4
+1|PLATA|silver.productos|14124|11734|NULL|NULL|2390|EXITOSO|.6
+1|PLATA|silver.poblacion_condado|3195|594|NULL|NULL|0|EXITOSO|.0
+1|PLATA|silver.ventas|769462|698515|NULL|NULL|70947|EXITOSO|105.8
+1|ORO|gold.dim_fecha|2923|NULL|NULL|NULL|NULL|EXITOSO|.1
+1|ORO|gold.dim_condado|99|99|0|NULL|NULL|EXITOSO|.0
+1|ORO|gold.dim_geografia|NULL|13|0|NULL|NULL|EXITOSO|.7
+1|ORO|gold.dim_categoria|NULL|57|0|NULL|NULL|EXITOSO|.4
+1|ORO|gold.dim_proveedor|308|308|0|NULL|NULL|EXITOSO|1.1
+1|ORO|gold.dim_producto|9549|9549|0|NULL|NULL|EXITOSO|4.8
+1|ORO|gold.dim_tienda|131|131|0|NULL|NULL|EXITOSO|1.1
+1|ORO|gold.fact_ventas|698515|698515|0|NULL|NULL|EXITOSO|11.5
+1|ORO|gold.fact_ventas_tienda_mes|6408|6408|0|NULL|NULL|EXITOSO|1.8
+1|ORO|gold.fact_poblacion_condado|NULL|594|0|NULL|NULL|EXITOSO|.0
+1|ORO|integridad fact_ventas (miembros -1)|698515|NULL|NULL|NULL|0|EXITOSO|.5
+2|BRONCE|bronze.iowa_ventas|769462|769462|NULL|NULL|0|EXITOSO|5.3
+2|BRONCE|bronze.iowa_productos_json|14124|14124|NULL|NULL|0|EXITOSO|.2
+2|BRONCE|bronze.iowa_tiendas|3122|3122|NULL|NULL|0|EXITOSO|.1
+2|BRONCE|bronze.censo_poblacion|3195|3195|NULL|NULL|0|EXITOSO|.1
+2|PLATA|silver.tiendas|3122|3122|NULL|NULL|0|EXITOSO|.4
+2|PLATA|silver.productos|14124|11734|NULL|NULL|2390|EXITOSO|.6
+2|PLATA|silver.poblacion_condado|3195|594|NULL|NULL|0|EXITOSO|.0
+2|PLATA|silver.ventas|769462|698515|NULL|NULL|70947|EXITOSO|106.7
+2|ORO|gold.dim_fecha|2923|NULL|NULL|NULL|NULL|EXITOSO|.1
+2|ORO|gold.dim_condado|99|0|0|NULL|NULL|EXITOSO|.0
+2|ORO|gold.dim_geografia|NULL|0|0|NULL|NULL|EXITOSO|.8
+2|ORO|gold.dim_categoria|NULL|0|0|NULL|NULL|EXITOSO|.5
+2|ORO|gold.dim_proveedor|308|0|0|NULL|NULL|EXITOSO|1.2
+2|ORO|gold.dim_producto|9549|0|0|NULL|NULL|EXITOSO|5.3
+2|ORO|gold.dim_tienda|131|0|0|NULL|NULL|EXITOSO|1.1
+2|ORO|gold.fact_ventas|698515|0|0|NULL|NULL|EXITOSO|7.5
+2|ORO|gold.fact_ventas_tienda_mes|6408|0|0|NULL|NULL|EXITOSO|1.9
+2|ORO|gold.fact_poblacion_condado|NULL|0|0|NULL|NULL|EXITOSO|.0
+2|ORO|integridad fact_ventas (miembros -1)|698515|NULL|NULL|NULL|0|EXITOSO|.5
+lote_id|regla_id|filas|monto
+-------|--------|-----|-----
+1|P-DUP-01|2390|NULL
+1|V-DUP-01|70947|15056569.93
+2|P-DUP-01|2390|NULL
+2|V-DUP-01|70947|15056569.93
+lote_id|regla_id|filas
+-------|--------|-----
+1|C-COR-01|594
+1|C-FIL-01|3096
+1|O-SCD-01|13
+1|P-COR-01|11734
+1|T-COR-01|891
+1|T-COR-02|3121
+1|T-COR-03|3122
+1|V-ADV-01|21917
+1|V-ADV-02|842
+1|V-ADV-03|110
+1|V-COR-01|265831
+1|V-COR-02|3650
+1|V-COR-03|933
+1|V-COR-04|18332
+1|V-COR-05|160932
+1|V-COR-06|10434
+1|V-COR-07|1
+1|V-COR-08|474
+2|C-COR-01|594
+2|C-FIL-01|3096
+2|O-SCD-01|13
+2|P-COR-01|11734
+2|T-COR-01|891
+2|T-COR-02|3121
+2|T-COR-03|3122
+2|V-ADV-01|21917
+2|V-ADV-02|842
+2|V-ADV-03|110
+2|V-COR-01|265831
+2|V-COR-02|3650
+2|V-COR-03|933
+2|V-COR-04|18332
+2|V-COR-05|160932
+2|V-COR-06|10434
+2|V-COR-07|1
+2|V-COR-08|474
+lote_id|tramo|entidad|filas_origen|filas_rechazadas|filas_filtradas|filas_destino|suma_origen|suma_destino|diferencia_filas|diferencia_suma|resultado
+-------|-----|-------|------------|----------------|---------------|-------------|-----------|------------|----------------|---------------|---------
+1|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2021.csv|148030|0|0|148030|29747125.79|29747125.79|0|.00|CUADRA
+1|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2022.csv|143112|0|0|143112|29175350.09|29175350.09|0|.00|CUADRA
+1|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2023.csv|120585|0|0|120585|25589740.29|25589740.29|0|.00|CUADRA
+1|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2024.csv|114669|0|0|114669|25041595.64|25041595.64|0|.00|CUADRA
+1|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2025.csv|135204|0|0|135204|29713704.66|29713704.66|0|.00|CUADRA
+1|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2026.csv|107862|0|0|107862|22491936.25|22491936.25|0|.00|CUADRA
+1|FUENTE->BRONCE|productos/iowa_productos_20261206.jsonl|14124|0|0|14124|NULL|NULL|0|.00|CUADRA
+1|FUENTE->BRONCE|tiendas/iowa_tiendas_20261206.csv|3122|0|0|3122|NULL|NULL|0|.00|CUADRA
+1|FUENTE->BRONCE|censo/co-est2025-alldata.csv|3195|0|0|3195|NULL|NULL|0|.00|CUADRA
+1|BRONCE->PLATA|TIENDAS|3122|0|0|3122|NULL|NULL|0|.00|CUADRA
+1|BRONCE->PLATA|PRODUCTOS|14124|2390|0|11734|NULL|NULL|0|.00|CUADRA
+1|BRONCE->PLATA|CENSO (filas del archivo)|3195|0|3096|99|NULL|NULL|0|.00|CUADRA
+1|BRONCE->PLATA|CENSO (condado-año, población)|594|0|0|594|19275588.00|19275588.00|0|.00|CUADRA
+1|BRONCE->PLATA|VENTAS (importe USD)|769462|70947|0|698515|161759452.72|146702882.79|0|.00|CUADRA
+1|BRONCE->PLATA|VENTAS (botellas)|769462|70947|0|698515|10374171.00|9454938.00|0|.00|CUADRA
+1|PLATA->ORO|fact_ventas (importe USD)|698515|0|0|698515|146702882.79|146702882.79|0|.00|CUADRA
+1|PLATA->ORO|fact_ventas (litros)|698515|0|0|698515|7676757.10|7676757.10|0|.00|CUADRA
+1|PLATA->ORO|fact_ventas_tienda_mes (importe USD)|6408|0|0|6408|146702882.79|146702882.79|0|.00|CUADRA
+1|PLATA->ORO|fact_poblacion_condado (población)|594|0|0|594|19275588.00|19275588.00|0|.00|CUADRA
+1|PLATA->ORO|dim_tienda (claves de negocio)|111|0|0|111|NULL|NULL|0|.00|CUADRA
+1|PLATA->ORO|dim_producto (claves de negocio)|7500|0|0|7500|NULL|NULL|0|.00|CUADRA
+1|PLATA->ORO|dim_proveedor (claves de negocio)|297|0|0|297|NULL|NULL|0|.00|CUADRA
+1|PLATA->ORO|dim_categoria (claves de negocio)|57|0|0|57|NULL|NULL|0|.00|CUADRA
+1|FUENTE->ORO|VENTAS de extremo a extremo (importe USD)|769462|70947|0|698515|161759452.72|146702882.79|0|.00|CUADRA
+2|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2021.csv|148030|0|0|148030|29747125.79|29747125.79|0|.00|CUADRA
+2|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2022.csv|143112|0|0|143112|29175350.09|29175350.09|0|.00|CUADRA
+2|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2023.csv|120585|0|0|120585|25589740.29|25589740.29|0|.00|CUADRA
+2|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2024.csv|114669|0|0|114669|25041595.64|25041595.64|0|.00|CUADRA
+2|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2025.csv|135204|0|0|135204|29713704.66|29713704.66|0|.00|CUADRA
+2|FUENTE->BRONCE|ventas/iowa_ventas_johnson_2026.csv|107862|0|0|107862|22491936.25|22491936.25|0|.00|CUADRA
+2|FUENTE->BRONCE|productos/iowa_productos_20261206.jsonl|14124|0|0|14124|NULL|NULL|0|.00|CUADRA
+2|FUENTE->BRONCE|tiendas/iowa_tiendas_20261206.csv|3122|0|0|3122|NULL|NULL|0|.00|CUADRA
+2|FUENTE->BRONCE|censo/co-est2025-alldata.csv|3195|0|0|3195|NULL|NULL|0|.00|CUADRA
+2|BRONCE->PLATA|TIENDAS|3122|0|0|3122|NULL|NULL|0|.00|CUADRA
+2|BRONCE->PLATA|PRODUCTOS|14124|2390|0|11734|NULL|NULL|0|.00|CUADRA
+2|BRONCE->PLATA|CENSO (filas del archivo)|3195|0|3096|99|NULL|NULL|0|.00|CUADRA
+2|BRONCE->PLATA|CENSO (condado-año, población)|594|0|0|594|19275588.00|19275588.00|0|.00|CUADRA
+2|BRONCE->PLATA|VENTAS (importe USD)|769462|70947|0|698515|161759452.72|146702882.79|0|.00|CUADRA
+2|BRONCE->PLATA|VENTAS (botellas)|769462|70947|0|698515|10374171.00|9454938.00|0|.00|CUADRA
+2|PLATA->ORO|fact_ventas (importe USD)|698515|0|0|698515|146702882.79|146702882.79|0|.00|CUADRA
+2|PLATA->ORO|fact_ventas (litros)|698515|0|0|698515|7676757.10|7676757.10|0|.00|CUADRA
+2|PLATA->ORO|fact_ventas_tienda_mes (importe USD)|6408|0|0|6408|146702882.79|146702882.79|0|.00|CUADRA
+2|PLATA->ORO|fact_poblacion_condado (población)|594|0|0|594|19275588.00|19275588.00|0|.00|CUADRA
+2|PLATA->ORO|dim_tienda (claves de negocio)|111|0|0|111|NULL|NULL|0|.00|CUADRA
+2|PLATA->ORO|dim_producto (claves de negocio)|7500|0|0|7500|NULL|NULL|0|.00|CUADRA
+2|PLATA->ORO|dim_proveedor (claves de negocio)|297|0|0|297|NULL|NULL|0|.00|CUADRA
+2|PLATA->ORO|dim_categoria (claves de negocio)|57|0|0|57|NULL|NULL|0|.00|CUADRA
+2|FUENTE->ORO|VENTAS de extremo a extremo (importe USD)|769462|70947|0|698515|161759452.72|146702882.79|0|.00|CUADRA
+dim_tienda|dim_producto|dim_proveedor|fact_ventas|tienda_mes|desde|hasta
+----------|------------|-------------|-----------|----------|-----|-----
+132|9550|309|698515|6408|2021-01-04|2026-11-30
+errores_lotes_1_y_2
+-------------------
+0

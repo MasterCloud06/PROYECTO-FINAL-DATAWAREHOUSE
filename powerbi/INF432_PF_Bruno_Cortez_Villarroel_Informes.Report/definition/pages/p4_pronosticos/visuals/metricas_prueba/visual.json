@@ -1,0 +1,246 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "metricas_prueba",
+  "position": {
+    "x": 16,
+    "y": 458,
+    "z": 10000,
+    "height": 152,
+    "width": 740,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_modelo"
+                    }
+                  },
+                  "Property": "algoritmo"
+                }
+              },
+              "queryRef": "dim_modelo.algoritmo",
+              "nativeQueryRef": "algoritmo",
+              "displayName": "Modelo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_metrica_modelo"
+                    }
+                  },
+                  "Property": "WAPE prueba"
+                }
+              },
+              "queryRef": "fact_metrica_modelo.WAPE prueba",
+              "nativeQueryRef": "WAPE prueba",
+              "displayName": "WAPE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_metrica_modelo"
+                    }
+                  },
+                  "Property": "MAPE prueba"
+                }
+              },
+              "queryRef": "fact_metrica_modelo.MAPE prueba",
+              "nativeQueryRef": "MAPE prueba",
+              "displayName": "MAPE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_metrica_modelo"
+                    }
+                  },
+                  "Property": "RMSE prueba"
+                }
+              },
+              "queryRef": "fact_metrica_modelo.RMSE prueba",
+              "nativeQueryRef": "RMSE prueba",
+              "displayName": "RMSE (L)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_metrica_modelo"
+                    }
+                  },
+                  "Property": "MAE prueba"
+                }
+              },
+              "queryRef": "fact_metrica_modelo.MAE prueba",
+              "nativeQueryRef": "MAE prueba",
+              "displayName": "MAE (L)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_metrica_modelo"
+                    }
+                  },
+                  "Property": "Sesgo prueba"
+                }
+              },
+              "queryRef": "fact_metrica_modelo.Sesgo prueba",
+              "nativeQueryRef": "Sesgo prueba",
+              "displayName": "Sesgo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_metrica_modelo"
+                    }
+                  },
+                  "Property": "Cobertura 95 % prueba"
+                }
+              },
+              "queryRef": "fact_metrica_modelo.Cobertura 95 % prueba",
+              "nativeQueryRef": "Cobertura 95 % prueba",
+              "displayName": "Cobertura 95 %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_metrica_modelo"
+                    }
+                  },
+                  "Property": "WAPE validación cruzada"
+                }
+              },
+              "queryRef": "fact_metrica_modelo.WAPE validación cruzada",
+              "nativeQueryRef": "WAPE validación cruzada",
+              "displayName": "WAPE val. cruzada"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_metrica_modelo"
+                  }
+                },
+                "Property": "WAPE prueba"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Métricas en las 52 semanas de prueba (gana el menor WAPE)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

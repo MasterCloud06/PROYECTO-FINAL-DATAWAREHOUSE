@@ -1,0 +1,179 @@
+table fact_metrica_modelo
+	lineageTag: 1766c61b-8255-40f6-9d95-895207ba79cb
+
+	measure 'Métrica (valor)' = AVERAGE ( fact_metrica_modelo[valor] )
+		formatString: #,0.000
+		displayFolder: Modelos · Métricas
+		lineageTag: 077165d1-366c-402d-b3e2-1065c07968ac
+
+	/// KPI de D1 en las 52 semanas de prueba.
+	measure 'WAPE prueba' = DIVIDE ( CALCULATE ( [Métrica (valor)], dim_metrica[metrica_codigo] = "WAPE", fact_metrica_modelo[conjunto] = "PRUEBA", fact_metrica_modelo[corte] = "TOTAL" ), 100 )
+		formatString: 0.00%
+		displayFolder: Modelos · Métricas
+		lineageTag: 853f6ec4-d8de-4f9a-bd1f-c96f7fe85c4d
+
+	measure 'MAPE prueba' = DIVIDE ( CALCULATE ( [Métrica (valor)], dim_metrica[metrica_codigo] = "MAPE", fact_metrica_modelo[conjunto] = "PRUEBA", fact_metrica_modelo[corte] = "TOTAL" ), 100 )
+		formatString: 0.00%
+		displayFolder: Modelos · Métricas
+		lineageTag: 25fb88ab-a2a4-4e66-a7fc-0f930dcaf66a
+
+	/// En litros.
+	measure 'RMSE prueba' = CALCULATE ( [Métrica (valor)], dim_metrica[metrica_codigo] = "RMSE", fact_metrica_modelo[conjunto] = "PRUEBA", fact_metrica_modelo[corte] = "TOTAL" )
+		formatString: #,0
+		displayFolder: Modelos · Métricas
+		lineageTag: 5cc4152e-a3c0-4712-b3d0-d27b96eb6a31
+
+	/// En litros.
+	measure 'MAE prueba' = CALCULATE ( [Métrica (valor)], dim_metrica[metrica_codigo] = "MAE", fact_metrica_modelo[conjunto] = "PRUEBA", fact_metrica_modelo[corte] = "TOTAL" )
+		formatString: #,0
+		displayFolder: Modelos · Métricas
+		lineageTag: d4244483-476a-485e-861a-14540709555e
+
+	/// Positivo: el modelo sobrestima.
+	measure 'Sesgo prueba' = DIVIDE ( CALCULATE ( [Métrica (valor)], dim_metrica[metrica_codigo] = "SESGO_PCT", fact_metrica_modelo[conjunto] = "PRUEBA", fact_metrica_modelo[corte] = "TOTAL" ), 100 )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Modelos · Métricas
+		lineageTag: 629d53e0-52ea-4b91-acd9-00da0ce4191e
+
+	/// Semanas de prueba dentro del intervalo del 95 %.
+	measure 'Cobertura 95 % prueba' = DIVIDE ( CALCULATE ( [Métrica (valor)], dim_metrica[metrica_codigo] = "COBERTURA_95", fact_metrica_modelo[conjunto] = "PRUEBA", fact_metrica_modelo[corte] = "TOTAL" ), 100 )
+		formatString: 0.0%
+		displayFolder: Modelos · Métricas
+		lineageTag: 9cb2d23f-ba21-41dc-a26c-babe65465187
+
+	/// WAPE en los 7 cortes de la validación cruzada del notebook 01 (Prophet y referencia ingenua).
+	measure 'WAPE validación cruzada' =
+			VAR m = SELECTEDVALUE ( dim_modelo[modelo_codigo] )
+			RETURN SWITCH ( m,
+			    "PROPHET_SEMANAL_V1", DIVIDE ( CALCULATE ( [Métrica (valor)], dim_metrica[metrica_codigo] = "WAPE", fact_metrica_modelo[conjunto] = "VALIDACION_CRUZADA", fact_metrica_modelo[corte] = "TOTAL" ), 100 ),
+			    "INGENUO_ESTACIONAL_V1", DIVIDE ( CALCULATE ( [Métrica (valor)], REMOVEFILTERS ( dim_modelo ),
+			        dim_modelo[modelo_codigo] = "PROPHET_SEMANAL_V1", dim_metrica[metrica_codigo] = "WAPE",
+			        fact_metrica_modelo[conjunto] = "REFERENCIA_INGENUO_CV", fact_metrica_modelo[corte] = "TOTAL" ), 100 ) )
+		formatString: 0.00%
+		displayFolder: Modelos · Métricas
+		lineageTag: 4b962151-8174-4c93-a70b-fc468a1efdb3
+
+	measure 'WAPE prueba (modelo elegido)' = CALCULATE ( [WAPE prueba], REMOVEFILTERS ( dim_modelo ), dim_modelo[decision] = "D1", dim_modelo[es_elegido] = TRUE () )
+		formatString: 0.00%
+		displayFolder: Modelos · Métricas
+		lineageTag: 5ac1330c-06a2-42a8-a080-0f0e26ddc6cd
+
+	/// Coeficiente de silueta de la partición elegida (k = 3).
+	measure 'Silueta k-means' = CALCULATE ( [Métrica (valor)], dim_metrica[metrica_codigo] = "SILUETA", fact_metrica_modelo[conjunto] = "ENTRENAMIENTO", fact_metrica_modelo[corte] = "TOTAL", dim_modelo[modelo_codigo] = "KMEANS_TIENDAS_V1" )
+		formatString: 0.000
+		displayFolder: Modelos · Métricas
+		lineageTag: 7ceaa122-44a3-4508-932c-cb74fb938441
+
+	/// Sensibilidad de cada política de alerta.
+	measure Recall =
+			CALCULATE ( [Métrica (valor)], dim_modelo[modelo_codigo] = "ARBOL_RIESGO_TIENDA_V1", dim_metrica[metrica_codigo] = "RECALL",
+			    NOT ( ISBLANK ( fact_metrica_modelo[politica] ) ) )
+		formatString: 0.0%
+		displayFolder: Modelos · Métricas
+		lineageTag: 78e44591-a245-496c-b385-108c02221c66
+
+	measure Precisión =
+			CALCULATE ( [Métrica (valor)], dim_modelo[modelo_codigo] = "ARBOL_RIESGO_TIENDA_V1", dim_metrica[metrica_codigo] = "PRECISION",
+			    NOT ( ISBLANK ( fact_metrica_modelo[politica] ) ) )
+		formatString: 0.0%
+		displayFolder: Modelos · Métricas
+		lineageTag: ca88d05c-efe0-47cd-913c-8de3460756fc
+
+	measure F1 =
+			CALCULATE ( [Métrica (valor)], dim_modelo[modelo_codigo] = "ARBOL_RIESGO_TIENDA_V1", dim_metrica[metrica_codigo] = "F1",
+			    NOT ( ISBLANK ( fact_metrica_modelo[politica] ) ) )
+		formatString: 0.000
+		displayFolder: Modelos · Métricas
+		lineageTag: ba073b4e-4a41-4744-9b3a-b6abdcd3359a
+
+	/// KPI de D4: caídas detectadas por el nivel Alto / caídas reales.
+	measure 'Recall nivel Alto (prueba)' = CALCULATE ( [Métrica (valor)], dim_metrica[metrica_codigo] = "RECALL", fact_metrica_modelo[conjunto] = "PRUEBA", fact_metrica_modelo[corte] = "NIVEL_ALTO", dim_modelo[modelo_codigo] = "ARBOL_RIESGO_TIENDA_V1" )
+		formatString: 0.0%
+		displayFolder: Modelos · Métricas
+		lineageTag: 2d17fa3d-35da-4833-9c81-17b571ab054d
+
+	measure 'Precisión nivel Alto (prueba)' = CALCULATE ( [Métrica (valor)], dim_metrica[metrica_codigo] = "PRECISION", fact_metrica_modelo[conjunto] = "PRUEBA", fact_metrica_modelo[corte] = "NIVEL_ALTO", dim_modelo[modelo_codigo] = "ARBOL_RIESGO_TIENDA_V1" )
+		formatString: 0.0%
+		displayFolder: Modelos · Métricas
+		lineageTag: 94191f57-78a7-410e-a9be-e515ac9fe5c5
+
+	column modelo_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6a773c44-5e8e-4954-82d3-3b3fe72e74f3
+		summarizeBy: none
+		sourceColumn: modelo_key
+
+	column metrica_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a24bfe07-463f-4964-9966-dfbefbf1cfa9
+		summarizeBy: none
+		sourceColumn: metrica_key
+
+	column conjunto
+		dataType: string
+		lineageTag: c0cb9ad9-38f2-4c61-a78a-d7dd1a3585e4
+		summarizeBy: none
+		sourceColumn: conjunto
+
+	column corte
+		dataType: string
+		lineageTag: eef1a682-f281-413a-bd50-8ebc5e0b53c7
+		summarizeBy: none
+		sourceColumn: corte
+
+	column valor
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: c323f17e-191a-482b-b8e6-6d989d2fc04d
+		summarizeBy: none
+		sourceColumn: valor
+
+	/// Política de alerta de D4 evaluada en la prueba (solo filas del árbol de decisión).
+	column politica =
+			VAR arbol = RELATED ( dim_modelo[modelo_codigo] ) = "ARBOL_RIESGO_TIENDA_V1"
+			VAR c = fact_metrica_modelo[conjunto]
+			VAR k = fact_metrica_modelo[corte]
+			RETURN IF ( arbol, SWITCH ( TRUE (),
+			    c = "PRUEBA" && k = "TOTAL", "Árbol (umbral F1)",
+			    c = "PRUEBA" && k = "NIVEL_ALTO", "Árbol: nivel Alto",
+			    c = "PRUEBA" && k = "NIVEL_ALTO_O_MEDIO", "Árbol: Alto o Medio",
+			    c = "REFERENCIA_REGLA_SIMPLE", "Regla simple (< 60 %)" ) )
+		dataType: string
+		lineageTag: a53d5dac-303c-4e78-be57-bc8b3220c75b
+		summarizeBy: none
+		sortByColumn: politica_orden
+
+	/// Orden de las políticas de alerta.
+	column politica_orden =
+			VAR arbol = RELATED ( dim_modelo[modelo_codigo] ) = "ARBOL_RIESGO_TIENDA_V1"
+			VAR c = fact_metrica_modelo[conjunto]
+			VAR k = fact_metrica_modelo[corte]
+			RETURN IF ( arbol, SWITCH ( TRUE (),
+			    c = "PRUEBA" && k = "TOTAL", 1,
+			    c = "PRUEBA" && k = "NIVEL_ALTO", 2,
+			    c = "PRUEBA" && k = "NIVEL_ALTO_O_MEDIO", 3,
+			    c = "REFERENCIA_REGLA_SIMPLE", 4 ) )
+		dataType: int64
+		isHidden
+		lineageTag: 1377c8e2-b15c-4811-81de-5a50f34b7d0f
+		summarizeBy: none
+
+	partition fact_metrica_modelo = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="fact_metrica_modelo",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"modelo_key", "metrica_key", "conjunto", "corte", "valor"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

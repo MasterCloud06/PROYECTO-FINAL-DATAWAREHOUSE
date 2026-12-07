@@ -1,0 +1,178 @@
+table dim_producto
+	lineageTag: b33765c0-8f53-409f-9e88-e0bde745e06c
+
+	column producto_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b9cb7112-8bc6-4136-9a3c-b3cba102556b
+		summarizeBy: none
+		sourceColumn: producto_key
+
+	column producto_id
+		dataType: string
+		lineageTag: 7ce0808c-0732-4a73-8b8d-22dbfe754b56
+		summarizeBy: none
+		sourceColumn: producto_id
+
+	column descripcion
+		dataType: string
+		lineageTag: 156aaf2d-2b19-4fe2-bf32-de3773b33b85
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	column categoria_codigo
+		dataType: string
+		lineageTag: 5e6ac790-6d31-4db3-91d3-233796e95db4
+		summarizeBy: none
+		sourceColumn: categoria_codigo
+
+	column categoria
+		dataType: string
+		lineageTag: 472564c0-bc68-4bd8-afed-fe560362d302
+		summarizeBy: none
+		sourceColumn: categoria
+
+	column familia
+		dataType: string
+		lineageTag: e2a14c61-1933-43c9-8a6b-190f64a8a340
+		summarizeBy: none
+		sourceColumn: familia
+
+	column proveedor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c555ed7a-a2f3-4227-a6a5-3046716f1578
+		summarizeBy: none
+		sourceColumn: proveedor_id
+
+	column proveedor
+		dataType: string
+		lineageTag: 17d669ed-5f15-4017-96f7-135ebf5fec70
+		summarizeBy: none
+		sourceColumn: proveedor
+
+	column volumen_ml
+		dataType: int64
+		formatString: 0
+		lineageTag: 1476d044-c598-403a-9017-4ba5cb4ba24e
+		summarizeBy: none
+		sourceColumn: volumen_ml
+
+	column pack
+		dataType: int64
+		formatString: 0
+		lineageTag: 452bff33-e694-48c8-9d4e-114bfd6dea2b
+		summarizeBy: none
+		sourceColumn: pack
+
+	column tamano_envase
+		dataType: string
+		lineageTag: aadc6b31-c8fd-49d6-a6f1-bd8f4636370e
+		summarizeBy: none
+		sourceColumn: tamano_envase
+
+	column graduacion_proof
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 823ffa1d-7058-45c7-a807-b6b3ba3593d0
+		summarizeBy: none
+		sourceColumn: graduacion_proof
+
+	column edad_anios
+		dataType: int64
+		formatString: 0
+		lineageTag: 17e8f7f2-12bc-43d6-96bb-2732e54ce89d
+		summarizeBy: none
+		sourceColumn: edad_anios
+
+	column fecha_alta
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a0d878a2-5e6d-4dc5-be0c-ef71155933d4
+		summarizeBy: none
+		sourceColumn: fecha_alta
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column precio_botella
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9a938ae2-691f-424d-8f71-0277ec75ba8c
+		summarizeBy: none
+		sourceColumn: precio_botella
+
+	column costo_botella
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 559f3e0b-ae15-4ebb-9611-da38a9849e5a
+		summarizeBy: none
+		sourceColumn: costo_botella
+
+	column segmento_precio
+		dataType: string
+		lineageTag: 7ce17e62-3c89-4b7a-a71e-31497f7ed515
+		summarizeBy: none
+		sourceColumn: segmento_precio
+
+	column en_catalogo
+		dataType: boolean
+		lineageTag: df40aee9-1308-40f7-9da8-adb813330911
+		summarizeBy: none
+		sourceColumn: en_catalogo
+
+	column valido_desde
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: c31e43da-7bec-4dc2-aec8-d9e751e60f6f
+		summarizeBy: none
+		sourceColumn: valido_desde
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valido_hasta
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 93f3c123-cbd6-496a-b78b-122107b83858
+		summarizeBy: none
+		sourceColumn: valido_hasta
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column es_actual
+		dataType: boolean
+		isHidden
+		lineageTag: 48da7f1c-7886-42b7-8094-51df4c81e8dc
+		summarizeBy: none
+		sourceColumn: es_actual
+
+	column version
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cdebe6cf-1318-47e8-91ff-8b7a0b1e4d40
+		summarizeBy: none
+		sourceColumn: version
+
+	/// Descripción y presentación: separa las presentaciones (750 ml, 1.75 L…) de un mismo producto.
+	column producto = dim_producto[descripcion] & " · " & dim_producto[volumen_ml] & " ml"
+		dataType: string
+		lineageTag: d655d39e-6c29-4ce1-9205-d84165d14a32
+		summarizeBy: none
+
+	partition dim_producto = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_producto",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"producto_key", "producto_id", "descripcion", "categoria_codigo", "categoria", "familia", "proveedor_id", "proveedor", "volumen_ml", "pack", "tamano_envase", "graduacion_proof", "edad_anios", "fecha_alta", "precio_botella", "costo_botella", "segmento_precio", "en_catalogo", "valido_desde", "valido_hasta", "es_actual", "version"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

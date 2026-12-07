@@ -1,0 +1,176 @@
+table fact_pronostico
+	lineageTag: 9f98dfeb-bebe-4afb-9add-4114cc286416
+
+	/// Litros reales de las 52 semanas de prueba.
+	measure 'Real (litros)' =
+			CALCULATE ( SUM ( fact_pronostico[valor_real] ), dim_modelo[modelo_codigo] = "PROPHET_SEMANAL_V1",
+			    KEEPFILTERS ( fact_pronostico[tramo] = "PRUEBA" ) )
+		formatString: #,0
+		displayFolder: D1 · Pronóstico
+		lineageTag: 139e8f9d-1795-4f3f-ac01-0d0c1dea676b
+
+	/// Pronóstico de Prophet (prueba y futuro).
+	measure Prophet =
+			CALCULATE ( SUM ( fact_pronostico[pronostico] ), dim_modelo[modelo_codigo] = "PROPHET_SEMANAL_V1",
+			    KEEPFILTERS ( fact_pronostico[tramo] IN { "PRUEBA", "FUTURO" } ) )
+		formatString: #,0
+		displayFolder: D1 · Pronóstico
+		lineageTag: d143205b-f246-402a-8ec8-65b922455cbc
+
+	/// Pronóstico del ARIMA con Fourier (prueba y futuro).
+	measure ARIMA =
+			CALCULATE ( SUM ( fact_pronostico[pronostico] ), dim_modelo[modelo_codigo] = "ARIMA_FOURIER_SEMANAL_V1",
+			    KEEPFILTERS ( fact_pronostico[tramo] IN { "PRUEBA", "FUTURO" } ) )
+		formatString: #,0
+		displayFolder: D1 · Pronóstico
+		lineageTag: 99935cd2-b799-4bdc-bf90-d28cfe356be6
+
+	/// Referencia: la misma semana del año anterior (prueba y futuro).
+	measure 'Ingenuo estacional' =
+			CALCULATE ( SUM ( fact_pronostico[pronostico] ), dim_modelo[modelo_codigo] = "INGENUO_ESTACIONAL_V1",
+			    KEEPFILTERS ( fact_pronostico[tramo] IN { "PRUEBA", "FUTURO" } ) )
+		formatString: #,0
+		displayFolder: D1 · Pronóstico
+		lineageTag: 8ffa9fbe-5c36-458c-9b74-3c21bbc3d5fb
+
+	/// Límite semanal del intervalo del 95 %; en blanco en los totales porque la suma de los límites semanales no es el intervalo del total.
+	measure 'Prophet límite inferior 95 %' =
+			IF ( HASONEVALUE ( dim_fecha[fecha] ),
+			    CALCULATE ( SUM ( fact_pronostico[limite_inf_95] ), dim_modelo[modelo_codigo] = "PROPHET_SEMANAL_V1",
+			        KEEPFILTERS ( fact_pronostico[tramo] IN { "PRUEBA", "FUTURO" } ) ) )
+		formatString: #,0
+		displayFolder: D1 · Pronóstico
+		lineageTag: ce8c5e81-dde6-44a3-8dff-2fdc650c4f17
+
+	/// Límite semanal del intervalo del 95 %; en blanco en los totales porque la suma de los límites semanales no es el intervalo del total.
+	measure 'Prophet límite superior 95 %' =
+			IF ( HASONEVALUE ( dim_fecha[fecha] ),
+			    CALCULATE ( SUM ( fact_pronostico[limite_sup_95] ), dim_modelo[modelo_codigo] = "PROPHET_SEMANAL_V1",
+			        KEEPFILTERS ( fact_pronostico[tramo] IN { "PRUEBA", "FUTURO" } ) ) )
+		formatString: #,0
+		displayFolder: D1 · Pronóstico
+		lineageTag: 6d1a201b-8bda-43ee-9b22-d527a1df7e06
+
+	/// Límite semanal del intervalo del 95 %; en blanco en los totales porque la suma de los límites semanales no es el intervalo del total.
+	measure 'ARIMA límite inferior 95 %' =
+			IF ( HASONEVALUE ( dim_fecha[fecha] ),
+			    CALCULATE ( SUM ( fact_pronostico[limite_inf_95] ), dim_modelo[modelo_codigo] = "ARIMA_FOURIER_SEMANAL_V1",
+			        KEEPFILTERS ( fact_pronostico[tramo] IN { "PRUEBA", "FUTURO" } ) ) )
+		formatString: #,0
+		displayFolder: D1 · Pronóstico
+		lineageTag: 2874ab5d-2999-471d-9f88-f056522b64e9
+
+	/// Límite semanal del intervalo del 95 %; en blanco en los totales porque la suma de los límites semanales no es el intervalo del total.
+	measure 'ARIMA límite superior 95 %' =
+			IF ( HASONEVALUE ( dim_fecha[fecha] ),
+			    CALCULATE ( SUM ( fact_pronostico[limite_sup_95] ), dim_modelo[modelo_codigo] = "ARIMA_FOURIER_SEMANAL_V1",
+			        KEEPFILTERS ( fact_pronostico[tramo] IN { "PRUEBA", "FUTURO" } ) ) )
+		formatString: #,0
+		displayFolder: D1 · Pronóstico
+		lineageTag: 2d8decaa-9013-4ddf-b99f-03b8468fdb16
+
+	/// Modelo marcado como elegido para D1 en gold.dim_modelo.
+	measure 'Modelo elegido D1' =
+			CALCULATE ( SELECTEDVALUE ( dim_modelo[algoritmo] ), REMOVEFILTERS ( dim_modelo ), dim_modelo[decision] = "D1",
+			    dim_modelo[es_elegido] = TRUE () )
+		displayFolder: D1 · Pronóstico
+		lineageTag: 810f77c3-94db-4dce-a999-c244f797c430
+
+	/// Litros pronosticados por el modelo elegido para las 13 semanas siguientes al último dato.
+	measure 'Total 13 semanas (modelo elegido)' =
+			CALCULATE ( SUM ( fact_pronostico[pronostico] ), REMOVEFILTERS ( dim_fecha ), REMOVEFILTERS ( dim_modelo ),
+			    dim_modelo[decision] = "D1", dim_modelo[es_elegido] = TRUE (), fact_pronostico[tramo] = "FUTURO" )
+		formatString: #,0
+		displayFolder: D1 · Pronóstico
+		lineageTag: d1da9311-fd40-4ff5-b4e6-f8429f102f36
+
+	measure 'Total 13 semanas Prophet' =
+			CALCULATE ( SUM ( fact_pronostico[pronostico] ), REMOVEFILTERS ( dim_fecha ), dim_modelo[modelo_codigo] = "PROPHET_SEMANAL_V1",
+			    fact_pronostico[tramo] = "FUTURO" )
+		formatString: #,0
+		displayFolder: D1 · Pronóstico
+		lineageTag: a3f9b2f2-b0f0-4639-860d-e7f42f36a290
+
+	measure 'Total 13 semanas ARIMA' =
+			CALCULATE ( SUM ( fact_pronostico[pronostico] ), REMOVEFILTERS ( dim_fecha ), dim_modelo[modelo_codigo] = "ARIMA_FOURIER_SEMANAL_V1",
+			    fact_pronostico[tramo] = "FUTURO" )
+		formatString: #,0
+		displayFolder: D1 · Pronóstico
+		lineageTag: 0c1c03a7-5ea5-4808-a2e3-fd581a109166
+
+	column modelo_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2a03d80c-a408-43f9-ae94-b3697f12138a
+		summarizeBy: none
+		sourceColumn: modelo_key
+
+	column serie_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8181d277-3112-426d-ba8f-2fc30f4d2a71
+		summarizeBy: none
+		sourceColumn: serie_key
+
+	column fecha_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9ef02945-a28e-49a4-8ce7-4fa7e2354832
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+	column tramo
+		dataType: string
+		lineageTag: a294721c-4a0e-495b-acdc-4c2e409b4266
+		summarizeBy: none
+		sourceColumn: tramo
+
+	column valor_real
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 22e2b883-9ba6-468a-a52b-6668448d1ff2
+		summarizeBy: none
+		sourceColumn: valor_real
+
+	column pronostico
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: f10c41e9-f51c-47e3-808e-c14f1c2f902e
+		summarizeBy: none
+		sourceColumn: pronostico
+
+	column limite_inf_95
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: fba10d3e-f0dd-4ad0-982f-5a321c86f8a5
+		summarizeBy: none
+		sourceColumn: limite_inf_95
+
+	column limite_sup_95
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 7e0e8e39-4ab3-4bc5-94f4-a8c4306bf3dc
+		summarizeBy: none
+		sourceColumn: limite_sup_95
+
+	partition fact_pronostico = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="fact_pronostico",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"modelo_key", "serie_key", "fecha_key", "tramo", "valor_real", "pronostico", "limite_inf_95", "limite_sup_95"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

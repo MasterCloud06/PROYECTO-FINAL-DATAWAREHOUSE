@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p1_resumen",
+    "p2_ventas_productos",
+    "p3_segmentacion",
+    "p4_pronosticos",
+    "p5_riesgo"
+  ],
+  "activePageName": "p1_resumen"
+}

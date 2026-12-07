@@ -1,0 +1,261 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "perfil_segmentos",
+  "position": {
+    "x": 16,
+    "y": 214,
+    "z": 9000,
+    "height": 170,
+    "width": 1248,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_segmento"
+                    }
+                  },
+                  "Property": "segmento"
+                }
+              },
+              "queryRef": "dim_segmento.segmento",
+              "nativeQueryRef": "segmento",
+              "displayName": "Segmento"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_segmento"
+                    }
+                  },
+                  "Property": "nivel_servicio_corto"
+                }
+              },
+              "queryRef": "dim_segmento.nivel_servicio_corto",
+              "nativeQueryRef": "nivel_servicio_corto",
+              "displayName": "Servicio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Tiendas segmentadas"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Tiendas segmentadas",
+              "nativeQueryRef": "Tiendas segmentadas",
+              "displayName": "Tiendas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Participación de venta %"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Participación de venta %",
+              "nativeQueryRef": "Participación de venta %",
+              "displayName": "% de la venta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Venta 12M por tienda (mediana)"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Venta 12M por tienda (mediana)",
+              "nativeQueryRef": "Venta 12M por tienda (mediana)",
+              "displayName": "Venta por tienda (mediana)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Pedidos 12M (mediana)"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Pedidos 12M (mediana)",
+              "nativeQueryRef": "Pedidos 12M (mediana)",
+              "displayName": "Pedidos (mediana)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Ticket promedio (mediana)"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Ticket promedio (mediana)",
+              "nativeQueryRef": "Ticket promedio (mediana)",
+              "displayName": "Ticket (mediana)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Productos distintos (mediana)"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Productos distintos (mediana)",
+              "nativeQueryRef": "Productos distintos (mediana)",
+              "displayName": "Productos (mediana)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmento_tienda"
+                    }
+                  },
+                  "Property": "Precio por litro (segmento)"
+                }
+              },
+              "queryRef": "fact_segmento_tienda.Precio por litro (segmento)",
+              "nativeQueryRef": "Precio por litro (segmento)",
+              "displayName": "USD por litro"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_segmento"
+                  }
+                },
+                "Property": "segmento"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Perfil de los segmentos (12 meses al 2026-11-30)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

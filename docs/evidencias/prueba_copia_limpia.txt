@@ -1,0 +1,91 @@
+Prueba de copia limpia del repositorio · 2026-12-06
+====================================================
+
+Objetivo: comprobar que una copia del repositorio, como la que clonará el docente, alcanza para reconstruir el
+data warehouse y ejecutar los notebooks, y que da los mismos resultados que la base del grupo (DW_AMBAR).
+
+La prueba se hizo dos veces. La segunda, de noche, usó los archivos ya corregidos tras la revisión externa y es la
+que se detalla aquí. De la primera, hecha por la tarde, se conservan al final las comprobaciones que no se repitieron.
+
+Segunda prueba (de 22:52 a 23:00), después de la revisión externa
+-------------------------------------------------------------------
+Procedimiento
+1. Índice de Git temporal, fuera del proyecto y sin commit, con todo lo que admiten .gitignore y .gitattributes
+   (core.autocrlf=true, la configuración de la PC del grupo): 196 archivos, 184,6 MB, y ninguno de .env, .venv,
+   data/raw/_descargas, las carpetas de extracción ni las cachés de Power BI y de Python. Dos de esos archivos eran
+   volcados de error de grep.exe (grep.exe.stackdump) que quedaron de esta revisión: después se borraron y
+   .gitignore excluye *.stackdump. Medido otra vez al final, con el mismo método: 195 archivos y 184,5 MB.
+2. Copia extraída de ese índice en una carpeta nueva, con core.autocrlf=false.
+3. En la copia, los scripts de sql/ se apuntaron a una base nueva, DW_AMBAR_PRUEBA (32 referencias), para no tocar
+   DW_AMBAR. Luego se siguió el paso 1 del README: RUTA_DATOS = carpeta data\raw de la copia y
+   sqlcmd -S .\SQLEXPRESS -E -b -f 65001 -i sql\ejecutar_todo.sql
+4. Notebooks 01 a 04 con python -m nbconvert --execute y AMBAR_SQL_DATABASE=DW_AMBAR_PRUEBA, con el entorno .venv
+   existente.
+5. Las tres pruebas automáticas del README, ejecutadas en la copia; la de SQL, contra DW_AMBAR_PRUEBA.
+6. Comparación de las 19 tablas de Oro y de las cifras de control con DW_AMBAR.
+7. Al terminar se eliminaron DW_AMBAR_PRUEBA y las carpetas temporales.
+
+Fuentes de data/raw
+Finales de línea guardados en Git: «i/lf w/lf attr/-text» en los 10 archivos (las fuentes tienen finales LF y la regla
+data/raw/** -text de .gitattributes impide convertirlos).
+
+SHA-256 de cada fuente contra data/raw/manifiesto_fuentes.csv, en la copia:
+  OK  ventas/iowa_ventas_johnson_2021.csv
+  OK  ventas/iowa_ventas_johnson_2022.csv
+  OK  ventas/iowa_ventas_johnson_2023.csv
+  OK  ventas/iowa_ventas_johnson_2024.csv
+  OK  ventas/iowa_ventas_johnson_2025.csv
+  OK  ventas/iowa_ventas_johnson_2026.csv
+  OK  productos/iowa_productos_20261206.jsonl
+  OK  tiendas/iowa_tiendas_20261206.csv
+  OK  censo/co-est2025-alldata.csv
+
+Data warehouse en DW_AMBAR_PRUEBA
+sqlcmd terminó con código 0 en 146 s. Lote 1, COMPLETA, EXITOSO.
+Cifras de control del lote 1: 24 CUADRA, idénticas a las del lote 1 de DW_AMBAR (0 cifras distintas).
+
+Notebooks
+Notebook                    Código  Duración
+01_prophet                  0        82 s
+02_arima_y_comparacion      0       173 s
+03_kmeans_segmentacion      0         8 s
+04_arbol_decision_riesgo    0         6 s
+Mientras corrían, en la misma PC se usaba Power BI Desktop.
+
+Pruebas automáticas del README
+data/probar_descargar_fuentes.py               código 0   AUTOPRUEBA CORRECTA (datos sintéticos; data/raw no se tocó)
+mineria/ambar.py                               código 0   autoprueba correcta
+sql/05_pruebas/01_prueba_oro_correcciones.sql  código 0   RESULTADO: CORRECTO (A y B); la transacción se deshizo
+
+Comparación de Oro con DW_AMBAR
+Sin las columnas de auditoría (lote_id, actualizado_en, registrado_en y entrenado_en).
+
+13 tablas que cargan los scripts SQL, idénticas fila a fila:
+  dim_categoria 58 · dim_condado 100 · dim_fecha 2 923 · dim_geografia 14 · dim_metrica 18 · dim_nivel_riesgo 4 ·
+  dim_producto 9 550 · dim_proveedor 309 · dim_serie 2 · dim_tienda 132 · fact_poblacion_condado 594 ·
+  fact_ventas 698 515 · fact_ventas_tienda_mes 6 408
+
+6 tablas que escriben los notebooks, idénticas al traducir las claves sustitutas de dim_modelo y dim_segmento a su
+código de negocio:
+  dim_modelo 6 · dim_segmento 4 · fact_metrica_modelo 97 · fact_pronostico 706 · fact_riesgo_tienda 4 264 ·
+  fact_segmento_tienda 97
+Esas claves cambian porque en DW_AMBAR los notebooks se ejecutaron en otro orden durante el desarrollo: por ejemplo,
+Prophet es modelo_key 3 en DW_AMBAR y 1 en la copia. Las métricas, los pronósticos con sus intervalos, los segmentos y
+los puntajes de riesgo son los mismos, valor por valor.
+
+DW_AMBAR no cambió: su última escritura de minería es anterior a la prueba (fact_pronostico a las 22:01:49,
+fact_segmento_tienda a las 22:02:00, fact_metrica_modelo y fact_riesgo_tienda a las 22:02:09).
+
+Primera prueba (por la tarde): comprobaciones que no se repitieron
+------------------------------------------------------------------
+Se hizo con un commit en un repositorio temporal (core.autocrlf=true) y dos clones; el repositorio tenía entonces
+192 archivos. El clon con core.autocrlf=false dio lo mismo que la segunda prueba: las 9 fuentes iguales a su SHA-256,
+24 CUADRA y Oro idéntica. sqlcmd tardó 173 s y los notebooks 135, 318, 12 y 10 s, con otras tareas abiertas en la PC.
+Además:
+- Clon con core.autocrlf=true, el valor por defecto de Git para Windows: las 9 fuentes también coincidieron, aunque
+  Git sí pasó a CRLF los demás textos (README.md: 131 líneas con CR).
+- Control sin .gitattributes: el archivo del censo, clonado con core.autocrlf=true, sale con 3 196 finales CRLF y su
+  SHA-256 no coincide con el manifiesto. Bronce lo rechazaría (error 50010) y la base no se reconstruiría.
+
+Conclusión: el repositorio, con su .gitattributes, alcanza para reconstruir el data warehouse y reproducir todos los
+resultados de minería en una base nueva. La segunda prueba lo confirma con el estado final de los archivos.

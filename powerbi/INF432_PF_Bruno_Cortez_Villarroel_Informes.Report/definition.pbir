@@ -1,0 +1,8 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../INF432_PF_Bruno_Cortez_Villarroel_Informes.SemanticModel"
+    }
+  }
+}

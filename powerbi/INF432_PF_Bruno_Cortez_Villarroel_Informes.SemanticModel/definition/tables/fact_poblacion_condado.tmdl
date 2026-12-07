@@ -1,0 +1,80 @@
+table fact_poblacion_condado
+	lineageTag: e9c4312b-8e6d-45d5-ab82-5878f039fa9e
+
+	/// Población estimada del condado de Johnson (FIPS 19103) en el último año del censo cargado.
+	measure 'Población del condado (último año)' =
+			VAR ultimo = CALCULATE ( MAX ( fact_poblacion_condado[fecha_key] ), REMOVEFILTERS () )
+			RETURN CALCULATE ( SUM ( fact_poblacion_condado[poblacion] ), REMOVEFILTERS (), dim_condado[condado_fips] = "19103",
+			    fact_poblacion_condado[fecha_key] = ultimo )
+		formatString: #,0
+		displayFolder: D3 · Ventas
+		lineageTag: ef2de769-bb5a-4446-ba01-ea86f576f2ff
+
+	/// Litros de los últimos 12 meses / población del condado.
+	measure 'Litros por habitante (12 meses)' = DIVIDE ( [Litros 12 meses], [Población del condado (último año)] )
+		formatString: 0.00
+		displayFolder: D3 · Ventas
+		lineageTag: 92afef3b-1b83-44cc-9ec6-3a2ea1887574
+
+	column condado_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5b24c0ce-2214-4a1d-956b-ba26995227dc
+		summarizeBy: none
+		sourceColumn: condado_key
+
+	column fecha_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 93e9f0ae-379c-46a9-a719-e546eb16f35d
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+	column poblacion
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6c7f019f-6bc9-4a58-a7b2-c64215105dbb
+		summarizeBy: none
+		sourceColumn: poblacion
+
+	column nacimientos
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b94ae0dd-0231-4be8-873a-a1e7bf4185ff
+		summarizeBy: none
+		sourceColumn: nacimientos
+
+	column defunciones
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b452f42a-72a8-4813-9693-eeff2b7fd692
+		summarizeBy: none
+		sourceColumn: defunciones
+
+	column migracion_neta
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 253151f4-399b-4b11-95be-620d356e0b12
+		summarizeBy: none
+		sourceColumn: migracion_neta
+
+	partition fact_poblacion_condado = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="fact_poblacion_condado",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"condado_key", "fecha_key", "poblacion", "nacimientos", "defunciones", "migracion_neta"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

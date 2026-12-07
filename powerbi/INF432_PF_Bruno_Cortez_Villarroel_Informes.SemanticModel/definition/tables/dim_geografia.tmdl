@@ -1,0 +1,55 @@
+table dim_geografia
+	lineageTag: cb3d62a5-224d-431d-946b-388ff7304068
+
+	column geografia_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a5276f2a-b7d6-4d5f-be44-19978caff0e4
+		summarizeBy: none
+		sourceColumn: geografia_key
+
+	column codigo_postal
+		dataType: string
+		lineageTag: a08ace1c-34cc-4fe0-8d67-1d4ef4387262
+		summarizeBy: none
+		sourceColumn: codigo_postal
+
+	column ciudad
+		dataType: string
+		lineageTag: 27db89f4-711d-490e-b674-9810d0b78491
+		summarizeBy: none
+		sourceColumn: ciudad
+
+	column condado_fips
+		dataType: string
+		lineageTag: 0dc6d8ec-5dc3-4b19-83b6-1cf0fea0f5ca
+		summarizeBy: none
+		sourceColumn: condado_fips
+
+	column condado
+		dataType: string
+		lineageTag: b7d62652-a692-46bb-aba4-6b8df5cc0bb2
+		summarizeBy: none
+		sourceColumn: condado
+
+	column estado
+		dataType: string
+		lineageTag: 5f32f04a-2969-4d42-ba9f-7d1342a5499c
+		summarizeBy: none
+		sourceColumn: estado
+
+	partition dim_geografia = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_geografia",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"geografia_key", "codigo_postal", "ciudad", "condado_fips", "condado", "estado"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

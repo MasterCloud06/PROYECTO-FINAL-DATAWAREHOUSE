@@ -1,0 +1,59 @@
+table dim_nivel_riesgo
+	lineageTag: 58210f61-98bb-4dd5-8f84-bb70c21b6a51
+
+	column nivel_riesgo_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a5da886c-16d9-4c5b-8b2f-8a5084d3301c
+		summarizeBy: none
+		sourceColumn: nivel_riesgo_key
+
+	column nivel
+		dataType: string
+		lineageTag: f2bb9e9a-1657-4e02-b208-30443d31072a
+		summarizeBy: none
+		sourceColumn: nivel
+		sortByColumn: orden
+
+	column prob_desde
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b119274c-ccf1-4403-bd24-104034de8b5f
+		summarizeBy: none
+		sourceColumn: prob_desde
+
+	column prob_hasta
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1d3c1035-7d1b-4835-a9d8-e13b8c04cedb
+		summarizeBy: none
+		sourceColumn: prob_hasta
+
+	column accion
+		dataType: string
+		lineageTag: c17e0618-78fe-4f0d-9633-788fc8ea86f7
+		summarizeBy: none
+		sourceColumn: accion
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 4431098c-48be-40fc-a351-fcdce85e824b
+		summarizeBy: none
+		sourceColumn: orden
+
+	partition dim_nivel_riesgo = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_nivel_riesgo",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"nivel_riesgo_key", "nivel", "prob_desde", "prob_hasta", "accion", "orden"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

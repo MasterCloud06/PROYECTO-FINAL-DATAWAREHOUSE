@@ -1,0 +1,130 @@
+table fact_ventas_tienda_mes
+	lineageTag: c8850397-766c-4fad-9744-fd79bbf5bc33
+
+	/// Facturas distintas, sin devoluciones.
+	measure 'Cantidad de pedidos' = SUM ( fact_ventas_tienda_mes[pedidos] )
+		formatString: #,0
+		displayFolder: D3 · Pedidos y tiendas
+		lineageTag: 9e77d8e4-fbcd-424a-9705-080a41277f9a
+
+	/// KPI de D2: venta / pedidos.
+	measure 'Ticket promedio USD' = DIVIDE ( SUM ( fact_ventas_tienda_mes[venta_usd] ), [Cantidad de pedidos] )
+		formatString: \$#,0
+		displayFolder: D3 · Pedidos y tiendas
+		lineageTag: f9e5354c-9c27-48e9-bbc8-faf6b07dbfe4
+
+	/// Tiendas con al menos un pedido en el período.
+	measure 'Tiendas activas' = CALCULATE ( DISTINCTCOUNT ( fact_ventas_tienda_mes[tienda_id] ), fact_ventas_tienda_mes[es_activa] = TRUE () )
+		formatString: #,0
+		displayFolder: D3 · Pedidos y tiendas
+		lineageTag: 67f36af2-139a-4589-a127-db95550a1820
+
+	column tienda_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a6b996c5-c21e-49e4-9c84-ef50232e0c98
+		summarizeBy: none
+		sourceColumn: tienda_id
+
+	column mes_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 18d71cd6-8281-4e0e-8348-562a5af06353
+		summarizeBy: none
+		sourceColumn: mes_key
+
+	column tienda_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbe4d896-2a3b-42db-b589-40fdc556a3b4
+		summarizeBy: none
+		sourceColumn: tienda_key
+
+	column geografia_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c10e0c8f-1dc4-422b-ba93-d581ddc2b1e7
+		summarizeBy: none
+		sourceColumn: geografia_key
+
+	column pedidos
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2a038ab6-3769-4a95-9617-c0a22c727b3c
+		summarizeBy: none
+		sourceColumn: pedidos
+
+	column lineas
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c68cd62a-ddfe-4f8f-9654-6072b02645fb
+		summarizeBy: none
+		sourceColumn: lineas
+
+	column botellas
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9fc841c9-ebb3-4283-b0b9-8a62d33860ea
+		summarizeBy: none
+		sourceColumn: botellas
+
+	column litros
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: a9e9a09d-fd24-4979-b3e8-8226b39a19c6
+		summarizeBy: none
+		sourceColumn: litros
+
+	column venta_usd
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 1800da80-63fa-4e1d-8995-95d1e9ded997
+		summarizeBy: none
+		sourceColumn: venta_usd
+
+	column productos_distintos
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c3e09f9-e0a4-4c3c-9d75-a4cabf3cae3b
+		summarizeBy: none
+		sourceColumn: productos_distintos
+
+	column dias_con_pedido
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eb3038bf-1d25-4522-b76e-614bc31cd4fd
+		summarizeBy: none
+		sourceColumn: dias_con_pedido
+
+	column es_activa
+		dataType: boolean
+		isHidden
+		lineageTag: 99685660-ff2c-4a9d-8ef7-03a739eb1c4f
+		summarizeBy: none
+		sourceColumn: es_activa
+
+	partition fact_ventas_tienda_mes = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="fact_ventas_tienda_mes",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"tienda_id", "mes_key", "tienda_key", "geografia_key", "pedidos", "lineas", "botellas", "litros", "venta_usd", "productos_distintos", "dias_con_pedido", "es_activa"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

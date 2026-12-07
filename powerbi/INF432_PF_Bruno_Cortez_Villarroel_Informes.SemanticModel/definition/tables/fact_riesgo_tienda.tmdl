@@ -1,0 +1,153 @@
+table fact_riesgo_tienda
+	lineageTag: 1a87766d-32e1-4f29-a630-5ee86cb7f639
+
+	measure 'Último corte vigente (clave)' = CALCULATE ( MAX ( fact_riesgo_tienda[fecha_corte_key] ), REMOVEFILTERS (), fact_riesgo_tienda[conjunto] = "VIGENTE" )
+		formatString: 0
+		displayFolder: D4 · Riesgo
+		lineageTag: a450f553-3657-46ff-bcd0-4b573de964c0
+
+	/// Tiendas puntuadas en el último corte vigente.
+	measure 'Tiendas evaluadas (vigente)' =
+			VAR c = [Último corte vigente (clave)]
+			RETURN CALCULATE ( DISTINCTCOUNT ( fact_riesgo_tienda[tienda_key] ), fact_riesgo_tienda[conjunto] = "VIGENTE", fact_riesgo_tienda[fecha_corte_key] = c )
+		formatString: #,0
+		displayFolder: D4 · Riesgo
+		lineageTag: 6b6aa954-2f67-4dbd-9f5b-a10a5b0364f1
+
+	measure 'Tiendas en nivel Alto' = CALCULATE ( [Tiendas evaluadas (vigente)], dim_nivel_riesgo[nivel] = "Alto" ) + 0
+		formatString: #,0
+		displayFolder: D4 · Riesgo
+		lineageTag: b3cbad43-9e38-4e43-baec-35ee58e7e59d
+
+	measure 'Tiendas en nivel Medio' = CALCULATE ( [Tiendas evaluadas (vigente)], dim_nivel_riesgo[nivel] = "Medio" ) + 0
+		formatString: #,0
+		displayFolder: D4 · Riesgo
+		lineageTag: 3f37f57b-989a-455f-b0ff-035860af2290
+
+	/// Puntaje del árbol (0 a 1); ordena el riesgo, no es una probabilidad calibrada.
+	measure 'Puntaje de riesgo' =
+			VAR c = [Último corte vigente (clave)]
+			RETURN CALCULATE ( MAX ( fact_riesgo_tienda[probabilidad] ), fact_riesgo_tienda[conjunto] = "VIGENTE", fact_riesgo_tienda[fecha_corte_key] = c )
+		formatString: 0.000
+		displayFolder: D4 · Riesgo
+		lineageTag: 40c31d6d-5ece-4693-9dff-61039660027a
+
+	measure 'Nivel de riesgo' =
+			VAR c = [Último corte vigente (clave)]
+			RETURN CALCULATE ( MAXX ( fact_riesgo_tienda, RELATED ( dim_nivel_riesgo[nivel] ) ), fact_riesgo_tienda[conjunto] = "VIGENTE", fact_riesgo_tienda[fecha_corte_key] = c )
+		displayFolder: D4 · Riesgo
+		lineageTag: 81ce6b6d-1c79-4fb6-8458-0b770d5d2945
+
+	measure 'Acción sugerida' =
+			VAR c = [Último corte vigente (clave)]
+			RETURN CALCULATE ( MAXX ( fact_riesgo_tienda, RELATED ( dim_nivel_riesgo[accion] ) ), fact_riesgo_tienda[conjunto] = "VIGENTE", fact_riesgo_tienda[fecha_corte_key] = c )
+		displayFolder: D4 · Riesgo
+		lineageTag: 203d09e0-7bfe-4779-9ec5-6cd2300b7833
+
+	measure 'Casos (prueba)' = CALCULATE ( COUNTROWS ( fact_riesgo_tienda ), fact_riesgo_tienda[conjunto] = "PRUEBA" )
+		formatString: #,0
+		displayFolder: D4 · Riesgo
+		lineageTag: 8209a6fe-9caf-47d5-84df-6ceb52088dd2
+
+	measure 'Caídas observadas (prueba)' = CALCULATE ( COUNTROWS ( fact_riesgo_tienda ), fact_riesgo_tienda[conjunto] = "PRUEBA", fact_riesgo_tienda[real_observado] = TRUE () )
+		formatString: #,0
+		displayFolder: D4 · Riesgo
+		lineageTag: badfc98d-fa3d-44d0-b40a-f8fbd30c3028
+
+	/// KPI de D4: casos que cayeron / casos evaluados, por nivel de riesgo.
+	measure 'Tasa de caída (prueba)' = DIVIDE ( [Caídas observadas (prueba)], [Casos (prueba)] )
+		formatString: 0.0%
+		displayFolder: D4 · Riesgo
+		lineageTag: dc666ff2-3a54-4fb7-bc44-f478f4e213d4
+
+	/// Cruce de D2 y D4: tiendas del listado vigente según su segmento de k-means.
+	measure 'Tiendas por segmento (vigente)' = CALCULATE ( [Tiendas evaluadas (vigente)], TREATAS ( VALUES ( fact_segmento_tienda[tienda_key] ), fact_riesgo_tienda[tienda_key] ) )
+		formatString: #,0
+		displayFolder: D4 · Riesgo
+		lineageTag: 0a9863f2-2f9d-45b7-9dfd-a7b27e2d55ac
+
+	/// Segmento de k-means (D2) de las tiendas puntuadas en el corte vigente.
+	measure 'Segmento de la tienda evaluada' = IF ( NOT ISBLANK ( [Puntaje de riesgo] ), [Segmento de la tienda] )
+		displayFolder: D4 · Riesgo
+		lineageTag: e69b381c-6986-4971-b75c-d787f47fc25c
+
+	column tienda_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5b22a487-5571-4ff2-b273-64804967e47b
+		summarizeBy: none
+		sourceColumn: tienda_key
+
+	column modelo_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7da8b93a-ce50-42f1-90ad-352dc37b726c
+		summarizeBy: none
+		sourceColumn: modelo_key
+
+	column fecha_corte_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f837776-1e7c-4698-ac05-c6d886566509
+		summarizeBy: none
+		sourceColumn: fecha_corte_key
+
+	column nivel_riesgo_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 48476237-9e4e-47be-9175-9b54e98bfc70
+		summarizeBy: none
+		sourceColumn: nivel_riesgo_key
+
+	column conjunto
+		dataType: string
+		lineageTag: ba72dc30-2e09-4ee8-b555-c88c24187224
+		summarizeBy: none
+		sourceColumn: conjunto
+
+	column probabilidad
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: dfac8842-12ba-4232-8097-89eeb51b63b4
+		summarizeBy: none
+		sourceColumn: probabilidad
+
+	column prediccion
+		dataType: boolean
+		isHidden
+		lineageTag: 6ec8bcff-73eb-40f4-92de-88d753769a34
+		summarizeBy: none
+		sourceColumn: prediccion
+
+	column real_observado
+		dataType: boolean
+		isHidden
+		lineageTag: 1530f7ce-c278-465a-a28b-25093c700aae
+		summarizeBy: none
+		sourceColumn: real_observado
+
+	column regla
+		dataType: string
+		lineageTag: 17e454ee-6290-4184-b124-732e8c9934f0
+		summarizeBy: none
+		sourceColumn: regla
+
+	partition fact_riesgo_tienda = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="fact_riesgo_tienda",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"tienda_key", "modelo_key", "fecha_corte_key", "nivel_riesgo_key", "conjunto", "probabilidad", "prediccion", "real_observado", "regla"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

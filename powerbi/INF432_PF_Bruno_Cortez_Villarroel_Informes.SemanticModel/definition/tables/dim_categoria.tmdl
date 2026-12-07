@@ -1,0 +1,43 @@
+table dim_categoria
+	lineageTag: c8230d19-b6cd-46d1-a6f4-0283ccc7aa7b
+
+	column categoria_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 85c8e7cc-48e2-4c6b-acbe-13df3d6dc8a3
+		summarizeBy: none
+		sourceColumn: categoria_key
+
+	column categoria_codigo
+		dataType: string
+		lineageTag: 078d5db2-6d05-4603-87b2-eda6834e83f4
+		summarizeBy: none
+		sourceColumn: categoria_codigo
+
+	column categoria
+		dataType: string
+		lineageTag: 0bfa1608-d2ae-4d10-9dc4-88d5ae44f99a
+		summarizeBy: none
+		sourceColumn: categoria
+
+	column familia
+		dataType: string
+		lineageTag: 66bd1e69-fd8c-4430-b7b0-b636304b9f8f
+		summarizeBy: none
+		sourceColumn: familia
+
+	partition dim_categoria = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("driver={ODBC Driver 17 for SQL Server};server=.\SQLEXPRESS;database=DW_AMBAR;encrypt=yes;trustservercertificate=yes", [HierarchicalNavigation=true]),
+				    BaseDatos = Origen{[Name="DW_AMBAR",Kind="Database"]}[Data],
+				    Oro = BaseDatos{[Name="gold",Kind="Schema"]}[Data],
+				    Datos = Oro{[Name="dim_categoria",Kind="Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"categoria_key", "categoria_codigo", "categoria", "familia"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+
